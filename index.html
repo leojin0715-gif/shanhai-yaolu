@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>山海药庐</title>
+<meta name="claude:search" content="山海药庐是一款原创的网页经营养成游戏：用摇杆在青丘山脚的药庐里走动，接诊、望闻问切，一步步取药煎药喂药、施针艾灸、照方抓药、施粥、急诊，捡诊金、站木牌修诊室雇药童、扩建院落；夺回被疫兽占据的济世城建筑，收留流民派去伐木种田，升城主府，在烽火台派斥候出城打探、清剿疫巢；在明镜堂询问原告被告、搜索现场、升堂断案；招贤培养哪吒、精卫、刑天、女娲、应龙等十六位上古神将，一键上阵自动战斗讨伐九婴、相柳、饕餮，封印瘟神。青绿山水手绘风格，竖屏手机界面，五声音阶音乐。类似行医经营、建城、收集养成、推理断案和放置挂机手游。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css?v=0ba0a8a3d7">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d2627">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="山海药庐">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+</head>
+<body>
+<div id="stage">
+  <svg id="hills" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e2b2d"/><stop offset="1" stop-color="#1d4a47"/></linearGradient>
+      <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6d63"/><stop offset="1" stop-color="#1b4643"/></linearGradient>
+      <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8a72"/><stop offset="1" stop-color="#22584f"/></linearGradient>
+    </defs>
+    <rect width="1600" height="900" fill="url(#sky)"/>
+    <circle cx="1270" cy="170" r="70" fill="#e9c46a" opacity=".85"/>
+    <path d="M0 520 C120 420 210 300 330 360 C430 410 470 250 600 280 C720 310 760 430 880 400 C1000 370 1060 230 1190 260 C1320 290 1400 420 1600 380 L1600 900 L0 900Z" fill="#244f4b" opacity=".75"/>
+    <path d="M0 640 C160 560 260 470 400 520 C520 560 600 440 760 470 C900 500 960 600 1100 560 C1240 520 1330 450 1460 500 C1530 525 1570 560 1600 560 L1600 900 L0 900Z" fill="url(#h1)"/>
+    <path d="M0 760 C200 700 330 650 470 690 C620 735 700 680 860 700 C1020 720 1120 790 1280 750 C1420 715 1520 700 1600 720 L1600 900 L0 900Z" fill="url(#h2)"/>
+    <path d="M60 420 l40 -30 40 30 M180 380 l28 -22 28 22 M1380 330 l34 -26 34 26" stroke="#f4ead2" stroke-width="3" fill="none" opacity=".35"/>
+  </svg>
+
+  <aside id="side">
+    <h1>山海药庐</h1>
+    <p>百草济世，众神归城</p>
+    <ul>
+      <li>走动：按住画面拖动，或用方向键</li>
+      <li>站进发光的圈：接诊、施治、抓药</li>
+      <li>站上地上的木牌：付钱修建、雇药童</li>
+      <li>点下面的任务条：带你去下一步</li>
+    </ul>
+  </aside>
+
+  <main id="app">
+    <header id="hud">
+      <div id="res"></div>
+      <div id="meta">
+        <div id="rw"><span id="rwLv">仁望 1 级</span><b><i id="rwBar"></i></b></div>
+        <div id="pow">战力 <strong id="powV">0</strong></div>
+        <button id="menuBtn" type="button">卷宗</button>
+      </div>
+    </header>
+
+    <section id="view">
+      <div id="v-clinic" class="v on"><canvas id="cv" aria-label="药庐场景"></canvas></div>
+      <div id="v-city" class="v"></div>
+      <div id="v-heroes" class="v"></div>
+      <div id="v-battle" class="v"></div>
+      <div id="v-recruit" class="v"></div>
+      <div id="v-bag" class="v"></div>
+      <button id="quest" type="button"><span id="qTitle">主线</span><span id="qText"></span><em id="qProg"></em></button>
+    </section>
+
+    <nav id="nav">
+      <button type="button" data-v="clinic" class="on">药庐</button>
+      <button type="button" data-v="city">济世城</button>
+      <button type="button" data-v="heroes">神将</button>
+      <button type="button" data-v="battle">讨伐</button>
+      <button type="button" data-v="recruit">招贤</button>
+      <button type="button" data-v="bag">行囊</button>
+    </nav>
+
+    <div id="title" hidden>
+      <svg viewBox="0 0 460 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="tSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123536"/><stop offset=".65" stop-color="#2f6d63"/><stop offset="1" stop-color="#7fb08a"/></linearGradient>
+          <linearGradient id="tFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7f70"/><stop offset="1" stop-color="#2a5f55"/></linearGradient>
+          <radialGradient id="tMoon" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#e9c46a"/></radialGradient>
+        </defs>
+        <rect width="460" height="800" fill="url(#tSky)"/>
+        <circle cx="360" cy="300" r="44" fill="url(#tMoon)"/>
+        <path d="M0 420 C60 330 110 260 170 300 C220 330 240 230 300 250 C360 270 380 360 460 330 L460 800 L0 800Z" fill="url(#tFar)" opacity=".85"/>
+        <path d="M0 520 C80 470 140 420 210 450 C280 480 330 430 400 445 C430 452 450 470 460 470 L460 800 L0 800Z" fill="#2c6455"/>
+        <path d="M-20 600 C90 560 170 540 260 570 C340 596 400 580 480 560 L480 800 L-20 800Z" fill="#3f8a72"/>
+        <g transform="translate(150 356)">
+          <ellipse cx="80" cy="96" rx="120" ry="14" fill="#00000030"/>
+          <rect x="10" y="44" width="140" height="52" fill="#efe9da"/>
+          <rect x="10" y="44" width="30" height="52" fill="#0000000f"/>
+          <rect x="66" y="58" width="28" height="38" fill="#b3402c"/>
+          <path d="M-14 48 Q0 40 8 22 L152 22 Q160 40 174 48 Z" fill="#3d474a"/>
+          <path d="M8 22 L152 22" stroke="#ffffff44" stroke-width="3"/>
+          <rect x="52" y="27" width="56" height="16" rx="2" fill="#2b2420"/>
+          <path d="M-30 96 C-20 70 0 66 4 96Z" fill="#5ea06a"/><path d="M160 96 C168 64 190 62 196 96Z" fill="#3f7d55"/>
+        </g>
+        <path d="M60 300 l16 -10 16 10 M96 282 l12 -8 12 8" stroke="#f4ead2" stroke-width="2.5" fill="none" opacity=".5"/>
+      </svg>
+      <div class="tText">
+        <h1>山海药庐</h1>
+        <p>百草济世 · 众神归城</p>
+        <div class="tBtns"></div>
+      </div>
+    </div>
+
+    <div id="modal" hidden><div id="sheet" role="dialog" aria-modal="true"></div></div>
+    <div id="toasts" aria-live="polite"></div>
+    <div id="lvup" hidden aria-live="polite"></div>
+    <div id="rotate" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="20" y="8" width="24" height="44" rx="4" fill="none" stroke="#f4ead2" stroke-width="3"/><circle cx="32" cy="46" r="2" fill="#f4ead2"/><path d="M50 24a20 20 0 0 1-4 18" fill="none" stroke="#e2b041" stroke-width="3"/><path d="M42 40l4 3 2-5" fill="none" stroke="#e2b041" stroke-width="3"/></svg><p>把手机竖过来玩</p></div>
+  </main>
+</div>
+<script src="app.js?v=0ba0a8a3d7" defer></script>
+<script>if ("serviceWorker" in navigator && isSecureContext) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+ "name": "山海药庐",
+ "short_name": "山海药庐",
+ "lang": "zh-CN",
+ "description": "原创中国神话经营养成：在青丘山脚的药庐里接诊治病，重建济世城，招贤讨伐凶兽。",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "portrait",
+ "background_color": "#0d2627",
+ "theme_color": "#0d2627",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
