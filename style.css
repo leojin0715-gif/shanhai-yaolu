@@ -737,7 +737,7 @@ textarea{width:100%;font:14px/1.4 monospace;border:1.5px solid var(--line);borde
 @media(prefers-reduced-motion:reduce){#nav.ico .ni{transition:none}}
 
 /* ===== 控件皮肤（s07）：按钮、页签、进度条、红点用画的底图 =====
-   8 张图都载入后 js/main.js 的 ctlSkin() 把地址写进 --ui-btn-gold 等变量，并给 <html> 加 .skin-ctl；
+   4 张图（ui_btn_jade、ui_btn_off、ui_bar、ui_badge）都载入后 js/main.js 的 ctlSkin() 把地址写进 --ui-btn-jade 等变量，并给 <html> 加 .skin-ctl；
    没有 .skin-ctl（图没载到）时下面全部不生效，界面还是原来的纯色样式。
    按钮、页签的底图画在 ::before 上（按钮本身的高度、排版不动）；
    --bh / --th 是按钮 / 页签的“设计高度”，两头花纹按它等比缩放：左右两头不变形，中间横向拉伸。
@@ -917,6 +917,14 @@ img.resi{object-fit:contain;flex:none;-webkit-user-drag:none;user-select:none}
 .seg button.on,.btabs button.on,.ptabs button.on,.svdays button.on{background:var(--u-card);color:#2a2521;box-shadow:inset 0 -3px 0 #d6a23a}
 .seg.small button{min-height:34px;font-size:14px}
 .ptabs{margin:8px 0}
+/* 神将详情（属性 / 技能）、战斗结算（输出 / 承伤）、招贤（神将招募 / 流民收留）的页签也换成同一种方块分段条（原来是深色圆角底、毛笔字） */
+.rtabs,.rctabs{display:flex;gap:0;padding:0;background:#e6dcc8;border:1px solid var(--u-line);border-radius:4px;overflow:hidden;box-shadow:inset 0 1px 2px #0000000f,0 1px 3px #0000004d}
+.rtabs button,.rctabs button{position:relative;flex:1 1 0;min-height:38px;padding:0 6px;border-radius:0;background:none;box-shadow:none;color:var(--u-ink2);font:600 15px/1.2 var(--serif);text-shadow:none;border-left:1px solid var(--u-line);white-space:nowrap}
+.rtabs button:first-child,.rctabs button:first-child{border-left:0}
+.rtabs button.on,.rctabs button.on{background:var(--u-card);color:#2a2521;box-shadow:inset 0 -3px 0 #d6a23a}
+.hpanel .rtabs{background:#e6dcc8}
+.rctabs{width:min(280px,64%)}
+.rctabs em{top:6px;right:10px}
 .svdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 .svdays button{display:grid;place-items:center;align-content:center;min-height:44px;padding:2px 0;font-size:13px;gap:1px}
 .svdays button.lock{color:#a39a8b}
