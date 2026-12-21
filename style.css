@@ -1,7 +1,7 @@
 :root{color-scheme:light;--deep:#0f2a2c;--ink:#13292b;--jade:#1e6f73;--green:#3f9a7a;--leaf:#d7eadf;--panel:#eef6f1;--line:#b9d3c6;--red:#d9442b;--gold:#e2b041;--r1:#3d86b8;--r2:#8b56c0;--r3:#d49a1c;--brush:"Ma Shan Zheng","STKaiti","KaiTi",serif;--serif:"Noto Serif SC","Songti SC","SimSun",serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;overscroll-behavior:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html,body{height:var(--ah,100%);margin:0;overscroll-behavior:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 /* 手机上长按拖动时不要选中文字、弹出“保存图片”菜单；输入框照常能选能粘贴 */
 #app{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #app textarea,#app input{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
@@ -412,7 +412,9 @@ textarea{width:100%;font:14px/1.4 monospace;border:1.5px solid var(--line);borde
 .hstar span{font-size:26px;color:#f2b623;letter-spacing:2px;text-shadow:0 1px 2px #0006}.hstar span s{text-decoration:none;color:#00000030;text-shadow:none}
 .hstar .btn{min-height:36px;padding:4px 14px}.hstar em{font-style:normal;color:#9a6d12;font-weight:700}
 .hscost{position:absolute;left:0;right:0;top:61.5%;margin:0;text-align:center;font-size:12px;color:#4b3a24}.hscost svg{width:14px;height:14px;vertical-align:-2px}.hscost .lack{color:var(--red)}
-.hpanel{position:absolute;left:0;right:0;bottom:0;top:65%;background:#f4ead2;border-top:3px solid #c89b3c88;padding:8px 14px 62px;overflow:auto}
+.hpanel{position:absolute;left:0;right:0;bottom:0;top:65%;background:#f4ead2;border-top:3px solid #c89b3c88;padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;overflow:hidden}
+.hpanel>.rtabs{flex:none}.hbody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;margin:0 -14px;padding:0 14px 6px}
+.hfoot{flex:none;display:flex;align-items:center;gap:14px;padding-top:6px}.hfoot .hbtns{flex:1;min-width:0;margin:0}.hfoot>.btn{flex:1;min-width:0}
 .hpanel .hlv{margin-top:2px}.hpanel .warn{margin:4px 0;font-size:12px}
 .hpanel .rtabs{margin:0 auto 8px;background:#5a4a3c}
 .hpanel .rtabs.one{grid-template-columns:1fr}
@@ -420,11 +422,11 @@ textarea{width:100%;font:14px/1.4 monospace;border:1.5px solid var(--line);borde
 .hpanel .stat{margin:8px 0}
 .hcost{text-align:center;margin:4px 0;font-size:13px;color:#4b3a24}.hcost svg{width:16px;height:16px;vertical-align:-3px}
 .hbtns{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;margin-top:6px}
-.hbtns .btn{min-width:0;padding-inline:6px}
+.hbtns .btn{min-width:0;padding-inline:6px;white-space:nowrap}
 .btn.hup{font-weight:700}
 #hdetail.off .hbody .btn.hup{width:100%}
 .fbar{position:relative;height:22px;border-radius:11px;background:#d8ccb4;overflow:hidden;margin:10px 0}.fbar i{display:block;height:100%;background:linear-gradient(#8af59a,#3f9a5a)}.fbar span{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:700}
-.hback{position:absolute;left:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));min-height:44px;padding:0 18px;border-radius:12px;background:#e9dcc4;color:#3b2a1a;font:400 19px/1 var(--brush);box-shadow:0 2px 6px #0003;z-index:3}
+.hback{position:relative;flex:none;min-height:44px;padding:0 14px;border-radius:12px;background:#e9dcc4;color:#3b2a1a;font:400 19px/1 var(--brush);box-shadow:0 2px 6px #0003;z-index:3}
 .hfig.burst{animation:burst .6s ease-out}
 
 /* ===== 招贤台：大背景 + 两个大按钮 ===== */
@@ -1466,7 +1468,7 @@ html.inkui{--m-s:var(--ink-stroke) center/100% 100% no-repeat;--m-s2:var(--ink-s
 .inkui .rcbtns .btn small{letter-spacing:0}
 .inkui .pbtns{gap:16px;padding:0 8px}
 .inkui .pbtns .btn{font-size:20px;padding-inline:4px}
-.inkui .hbtns{gap:18px;padding:0 6px}.inkui .casebtns{gap:15px;padding:0 6px}.inkui .rcbtns:not(.one){gap:20px;padding:0 6px}
+.inkui .hbtns{gap:12px;padding:0}.inkui .casebtns{gap:15px;padding:0 6px}.inkui .rcbtns:not(.one){gap:20px;padding:0 6px}
 .inkui .binfo .row{gap:16px;padding-right:6px}
 .inkui .hbtns .btn{font-size:19px}
 .inkui .hstar .btn{font-size:18px}
@@ -1842,3 +1844,9 @@ html.inkui{--m-s:var(--ink-stroke) center/100% 100% no-repeat;--m-s2:var(--ink-s
 .bres.iw.trs .mvpimg{height:min(15vh,130px)}.bres.iw #ok{position:sticky;bottom:4px;z-index:2;flex:none}
 @media(max-height:700px){.bres.iw .big{font-size:64px}.bres.iw .mvpimg{height:15vh}.bres.iw .rlist{gap:3px;margin:4px 0}.bres.iw.trs .mvpimg{display:none}}
 @media(max-width:350px){.iwrow{gap:8px}.iwboss img{width:42px;height:42px}.iwboss small{max-width:104px;overflow:hidden;text-overflow:ellipsis}.iwboss b{font-size:23px}.camp.iw .campLow .rew .it{scale:.86;margin:0 -4px}.inkui .camp.iw #go{font-size:40px;min-height:54px}.iwt b{font-size:46px}}
+
+/* 矮屏的神将页（2026-12-21）：标签、等级、属性收紧一点，尽量不用滚；最小的屏“升星”别压着下面那行字 */
+@media (max-height:720px){.hpanel{padding-top:4px}.hpanel .rtabs{margin-bottom:5px}.hpanel .rtabs button{min-height:32px}.hlv{font-size:21px}.hpanel .stat{margin:4px 0}.hpanel .warn{margin:2px 0}.hfoot{padding-top:3px}}
+@media (max-height:620px){.hstar{top:55%}.hstar .btn{min-height:30px;padding-block:2px}.hscost{top:61.8%}}
+@media (max-width:376px){.hfoot{gap:11px}.inkui .hbtns{gap:9px}.inkui .hbtns .btn{font-size:18px;padding-inline:2px}}
+@media (max-width:350px){.hfoot{gap:9px}.inkui .hbtns{gap:7px}.inkui .hbtns .btn{font-size:17px;padding-inline:3px}.hback{padding:0 9px;font-size:17px}}
