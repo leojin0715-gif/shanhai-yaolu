@@ -1436,3 +1436,287 @@ html:not(.nofx) #sheet.sk-in .sk-hero>*{animation:skink .6s .22s ease-out backwa
 @keyframes sksink{to{transform:translateY(100%)}}
 #modal.sk-ghost .close{display:none}
 html.nofx #sheet.nv,html.nofx #sheet.nv *,html.nofx #sheet.nv ::before,html.nofx #sheet.nv ::after{animation:none!important;transition:none!important}
+
+/* >>> 水墨界面 */
+/* ===== 水墨界面（2026-12-21，用户选的丙方案）：去掉方框，换成毛笔笔触、墨晕、毛边宣纸 =====
+   只在 <html class="inkui"> 时生效：main.js 的 inkSkin() 等 ui_ink_*、ui_paper 都载入以后才加这个类；缺图就保持上面的老样子。
+   素材是真的毛笔笔触（work/ui_ink/ 出图、抠图），只有透明度没有颜色：当遮罩用，颜色写在 background 里，所以一张笔触能刷出各种颜色。
+   --m-* 是写好的整条遮罩：s 长笔（右头飞白）、s2 短笔（两头圆）、w 淡墨水痕、l 细线、b 粗条、b1～b3 三种墨晕、o 圆相、p 竖的一块、p2 横的一块、d 实心圆点。
+   毛边宣纸 ui_paper 跟原来的 ui_card 一样大、一样切，uiSkin() 直接把 --ui-card 换成它，所有用细边卡片的地方一起变。 */
+html.inkui{--m-s:var(--ink-stroke) center/100% 100% no-repeat;--m-s2:var(--ink-stroke2) center/100% 100% no-repeat;--m-w:var(--ink-wash) center/100% 100% no-repeat;--m-l:var(--ink-line) center/100% 100% no-repeat;
+  --m-b:var(--ink-bar) center/100% 100% no-repeat;--m-b1:var(--ink-blot1) center/100% 100% no-repeat;--m-b2:var(--ink-blot2) center/100% 100% no-repeat;--m-b3:var(--ink-blot3) center/100% 100% no-repeat;
+  --m-o:var(--ink-ring) center/100% 100% no-repeat;--m-p:var(--ink-patch) center/100% 100% no-repeat;--m-p2:var(--ink-patch2) center/100% 100% no-repeat;--m-d:var(--ink-dab) center/100% 100% no-repeat;
+  --mo:#11211f;--ink-halo:1px 0 #fbf6ea,-1px 0 #fbf6ea,0 1px #fbf6ea,0 -1px #fbf6ea,.8px .8px #fbf6ea,-.8px .8px #fbf6ea,.8px -.8px #fbf6ea,-.8px -.8px #fbf6ea,0 0 4px #fbf6ea}
+
+/* --- 按钮：一笔刷出来的底，毛笔字。主操作 浓墨，一般 / 前往 石青，领取 石绿，重操作 朱砂，次要 一抹淡墨 --- */
+.inkui .btn:not(.ink):where(:not(#go)){position:relative;isolation:isolate;background:none;border:0;border-radius:0;box-shadow:none;text-shadow:none;color:#fdf6e4;font:400 20px/1.15 var(--brush);letter-spacing:.05em;--ic:#2a5673;--im:var(--m-s2);--io:.95}
+.inkui .btn:not(.ink):where(:not(#go))::before{content:"";position:absolute;inset:-2px -7px;z-index:-1;pointer-events:none;background:var(--ic);opacity:var(--io);-webkit-mask:var(--im);mask:var(--im);transition:scale .4s cubic-bezier(.22,1,.36,1),opacity .4s}
+.inkui .btn.gold:not(.ink){--ic:#241d18;color:#f8e6b4}
+.inkui .btn.green:not(.ink){--ic:#2f6b43}
+.inkui .btn.red:not(.ink){--ic:#a5332a}
+.inkui .btn.ghost:not(.ink){--ic:#5d503d;--im:var(--m-w);--io:.62;color:#33281c}
+.inkui .btn:not(.ink):where(:not(#go)):disabled{--ic:#8a7d6a;--im:var(--m-w);--io:.5;color:#8b8172;filter:none;opacity:1}
+@media(hover:hover){.inkui .btn:not(.ink):where(:not(#go)):hover:not(:disabled)::before{scale:1.05 1.1;opacity:1}}
+.inkui .btn:not(.ink):where(:not(#go)):active:not(:disabled)::before{scale:.97 .92;transition-duration:.08s}
+/* 深色底上（布阵、结算、招贤台、开始画面、片尾）：浓墨看不见，主操作换成一笔金 */
+.inkui :is(#prep,.bres,.rc,#title,.credits) .btn.gold:not(.ink){--ic:linear-gradient(#f0c964,#c98f2c);color:#33200a;border:0;background:none;box-shadow:none}
+.inkui :is(#prep,.bres,.rc,#title,.credits) .btn:not(.ink):where(:not(#go)):disabled{--ic:#cfc4ac;--io:.42;color:#e6dcc8}
+.inkui #title .btn.ghost{--ic:#0f2423;--im:var(--m-s2);--io:.72;color:#f6ecd6;border:0;background:none}
+.inkui .rcbtns .btn,.inkui .rcbtns .btn.gold.big{min-height:62px;font:400 22px/1.05 var(--brush);background:none;border:0;box-shadow:none}
+.inkui .rcbtns .btn small{letter-spacing:0}
+.inkui .pbtns{gap:16px;padding:0 8px}
+.inkui .pbtns .btn{font-size:20px;padding-inline:4px}
+.inkui .hbtns{gap:18px;padding:0 6px}.inkui .casebtns{gap:15px;padding:0 6px}.inkui .rcbtns:not(.one){gap:20px;padding:0 6px}
+.inkui .binfo .row{gap:16px;padding-right:6px}
+.inkui .hbtns .btn{font-size:19px}
+.inkui .hstar .btn{font-size:18px}
+.inkui .casebtns .btn,.inkui .casebtns .btn.go{font:400 18px/1.1 var(--brush);box-shadow:none}
+.inkui .cgo{font-size:26px!important}
+.inkui #courtv .opts{gap:9px}
+.inkui #courtv .opts .btn{font:700 15.5px/1.35 var(--serif);letter-spacing:0;padding:8px 16px;--im:var(--m-p2)}
+.inkui .way .btn.go,.inkui .binfo .btn,.inkui .spitem .btn,.inkui #sheet .goal .btn{font-size:18px}
+.inkui .spall{font-size:17.5px!important;letter-spacing:0!important;padding-inline:4px!important}
+.inkui .hbar{gap:20px;padding-right:8px}
+
+/* --- 页签：只有毛笔字，底下一道笔线；选中的那个底下抹一笔青 --- */
+.inkui :is(.seg,.btabs,.ptabs,.svdays,.rtabs,.rctabs,.sk-seg){background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.inkui :is(.seg,.btabs,.ptabs,.svdays,.rtabs,.sk-seg){position:relative}
+.inkui :is(.seg,.btabs,.ptabs,.svdays,.rtabs,.rctabs,.sk-seg)::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-4px;height:5px;pointer-events:none;background:#5d503d;opacity:.5;-webkit-mask:var(--m-l);mask:var(--m-l)}
+.inkui :is(.seg,.btabs,.ptabs,.svdays,.rtabs,.rctabs,.sk-seg) button{position:relative;isolation:isolate;border:0;border-radius:0;background:none;box-shadow:none;font:400 20px/1.1 var(--brush);color:#8a7d6a;transition:color .25s}
+.inkui :is(.seg,.btabs,.ptabs,.svdays,.rtabs,.rctabs,.sk-seg) button::before{content:"";position:absolute;inset:3px 4px;z-index:-1;pointer-events:none;background:#1e6f73;opacity:0;-webkit-mask:var(--m-w);mask:var(--m-w);scale:.6 1;transform-origin:0 50%;transition:scale .4s cubic-bezier(.22,1,.36,1),opacity .25s}
+.inkui :is(.seg,.btabs,.ptabs,.svdays,.rtabs,.rctabs,.sk-seg) button.on{background:none;box-shadow:none;color:#12393b}
+.inkui :is(.seg,.btabs,.ptabs,.svdays,.rtabs,.rctabs,.sk-seg) button.on::before{opacity:.72;scale:1}
+.inkui .sk-seg button.on::after{display:none}
+.inkui .svdays button{font-size:19px;letter-spacing:0;min-height:42px}
+.inkui .svdays button::before{inset:3px 1px}
+.inkui .svdays button.lock{color:#b3a993}
+.inkui .svdays button svg{position:absolute;left:50%;top:-2px;translate:-50% 0}
+.inkui .svdays{margin-bottom:6px}
+/* 深色底上的页签：淡米色的字，选中的抹一笔米白 */
+.inkui :is(#prep,.bres,.rc) :is(.ptabs,.rtabs,.rctabs)::after{background:#f4ead2;opacity:.45}
+.inkui :is(#prep,.bres,.rc) :is(.ptabs,.rtabs,.rctabs) button{color:#e2d6be;text-shadow:0 1px 3px #0009}
+.inkui :is(#prep,.bres,.rc) :is(.ptabs,.rtabs,.rctabs) button.on{color:#2a1d10;text-shadow:none}
+.inkui :is(#prep,.bres,.rc) :is(.ptabs,.rtabs,.rctabs) button::before{background:#f6ecd4;-webkit-mask:var(--m-s2);mask:var(--m-s2)}
+.inkui :is(#prep,.bres,.rc) :is(.ptabs,.rtabs,.rctabs) button.on::before{opacity:.94}
+.inkui .rc .rctabs::before{content:"";position:absolute;inset:-6px -16px;z-index:-1;background:#1d1108;opacity:.62;-webkit-mask:var(--m-p2);mask:var(--m-p2)}
+.inkui .rc .rctabs{isolation:isolate;width:min(290px,72%)}
+.inkui .rc .rctabs::after{display:none}
+.inkui .rc .rctabs button{font-size:19px}
+
+/* --- 物品格：没有框，物品浮在一团墨晕上（颜色看种类，三种墨晕轮着用），数字是小墨字 --- */
+.inkui .it,.inkui .cost.gift span.it{background:none;border:0;border-radius:0;box-shadow:none;isolation:isolate}
+.inkui .it::before{content:"";position:absolute;inset:-8%;z-index:-1;pointer-events:none;background:var(--ib,#a5987f);opacity:.82;-webkit-mask:var(--m-b1);mask:var(--m-b1)}
+.inkui .it:nth-child(3n+2)::before{-webkit-mask:var(--m-b3);mask:var(--m-b3);rotate:70deg}
+.inkui .it:nth-child(3n)::before{-webkit-mask:var(--m-b2);mask:var(--m-b2);inset:-6% -11%;rotate:-14deg}
+.inkui .it.r-coin{--ib:#d39a3c}.inkui .it.r-wood{--ib:#4f9079}.inkui .it.r-grain{--ib:#c4a03a}.inkui .it.r-herb{--ib:#6a9e55}
+.inkui .it.r-book,.inkui .it.q1{--ib:#4f86a8}.inkui .it.r-token,.inkui .it.q2{--ib:#8a6cb4}.inkui .it.r-speed{--ib:#7b8d9c}.inkui .it.r-trs,.inkui .it.q3{--ib:#d0a03e}
+.inkui .it>:is(img,svg){filter:drop-shadow(0 1px 1px #3a281433)}
+.inkui .it em{right:auto;left:50%;bottom:-7px;z-index:1;translate:-50% 0;color:#2a2016;font:700 12px/1.15 var(--serif);text-shadow:var(--ink-halo)}
+.inkui :is(.sk-rg,.sk-costs,.sk-items){gap:11px 12px;padding-bottom:7px}
+.inkui .sk-rg{margin-top:7px;padding-left:2px}
+.inkui .sk-costs{padding:4px 7px 8px;gap:12px 15px}
+.inkui :is(.sk-rg) .it em,.inkui .goal .cost.gift .it em{font-size:11.5px}
+.inkui .cost.gift{gap:11px 13px;padding:2px 3px 7px}
+/* 深色底上（讨伐页、结算）：数字换成米白字、深色描边 */
+.inkui :is(.campLow .rew,.bres) .it em{color:#fff6dc;text-shadow:0 0 2px #1a0f06,1px 0 1px #1a0f06,-1px 0 1px #1a0f06,0 1px 1px #1a0f06,0 0 3px #1a0f06}
+.inkui :is(.campLow .rew,.bres) .it::before{opacity:1}
+/* 不够的：一圈朱砂圆相；行囊选中的：一圈泥金圆相 */
+.inkui .sk-costs .it.lack{outline:0}
+.inkui .sk-costs .it.lack em{color:#b8312a}
+.inkui .sk-costs .it.lack::after,.inkui .bcell.on .it::after{content:"";position:absolute;inset:-15%;pointer-events:none;background:#c23a26;opacity:.92;-webkit-mask:var(--m-o);mask:var(--m-o)}
+.inkui .bcell.on .it::after{inset:-12%;background:#c08a22}
+.inkui .bcell .it em{font-size:13px;right:auto;bottom:-3px}
+.inkui .bcell{gap:7px;padding-top:7px}
+.inkui .bcell.dim .it{background:none;--ib:#b5aa96}
+.inkui .bsel{background:#fbf6ea;border-top:0;box-shadow:none}
+.inkui .bsel::before{content:"";position:absolute;left:-3%;right:-3%;top:-6px;height:13px;background:#fbf6ea;-webkit-mask:var(--m-b);mask:var(--m-b)}
+
+/* --- 小圆牌（要点、概率、名册、案子、属性前面的字）：一个墨点 --- */
+.inkui :is(.sk-pts li i,.sk-rates i,.sk-chg i,.sk-w>i,.sk-case>i,.sk-who i,.sk-steps em,.sk-slots i.on){border-radius:0;box-shadow:none;-webkit-mask:var(--m-d);mask:var(--m-d)}
+.inkui .sk-pts li i{background:#e3d3b2}
+.inkui .sk-pts li i,.inkui .sk-rates i{width:30px;height:30px}
+.inkui .sk-w>i{width:36px;height:36px}
+/* --- 小标签、统计、筛选：短短一笔 --- */
+.inkui .sk-tag{border:0;border-radius:0;padding:3px 11px;-webkit-mask:var(--m-s2);mask:var(--m-s2)}
+.inkui .sk-tag.cap{background:#eac88e;color:#7a4408}.inkui .sk-tag.off{background:#e6d9bf;color:#7d705c}
+.inkui .sk-bond b .sk-tag{padding:2px 9px}
+.inkui .sk-stat span{border-radius:0;padding:3px 13px;background:#ebdfc6;-webkit-mask:var(--m-s2);mask:var(--m-s2)}
+.inkui :is(.sk-mini,.sk-sec .sk-mini,.sk-slots .sk-mini){border:0;border-radius:0;padding:5px 12px;background:#cfe0d6;-webkit-mask:var(--m-s2);mask:var(--m-s2)}
+.inkui .sk-sec .sk-mini:disabled{background:#e6d9bf}
+.inkui .sk-dis{border:0;border-radius:0;padding:4px 14px;background:#ebdfc6;-webkit-mask:var(--m-s2);mask:var(--m-s2)}
+.inkui .sk-crew button{border:0;border-radius:0;padding:2px 12px;background:#efcfc4;font:400 14px/1.2 var(--brush);-webkit-mask:var(--m-s2);mask:var(--m-s2)}
+.inkui .sk-chips{gap:8px;padding:2px 2px 4px}
+.inkui .sk-chips button{isolation:isolate;border:0;border-radius:0;background:none;padding:4px 13px}
+.inkui .sk-chips button::before{content:"";position:absolute;inset:0;z-index:-1;background:#e8dbc0;-webkit-mask:var(--m-s2);mask:var(--m-s2)}
+.inkui .sk-chips button.on{background:none;color:#fbeec8}
+.inkui .sk-chips button.on::before{background:#1c5f63}
+/* --- 分隔：一道笔线 --- */
+.inkui .sk-sec::after{height:5px;background:#a98f62;-webkit-mask:var(--m-l);mask:var(--m-l)}
+.inkui :is(.sk-pts li,.sk-chg,.sk-rates>div,.sk-set){position:relative;border-bottom:0}
+.inkui :is(.sk-pts li,.sk-chg,.sk-rates>div,.sk-set):not(:last-child)::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:4px;pointer-events:none;background:#8a7452;opacity:.4;-webkit-mask:var(--m-l);mask:var(--m-l)}
+.inkui #sheet.nv .mbody{border-top:0}
+/* --- 进度条：淡墨一笔打底，走过的那段用颜色再刷一笔 --- */
+.inkui :is(.sk-bar,.rwbar,.spbar,.fbar,.goal .bar){position:relative;isolation:isolate;overflow:visible;background:none;border:0;border-image:none;border-radius:0;box-shadow:none}
+.inkui :is(.sk-bar,.rwbar,.spbar,.fbar,.goal .bar)::before{content:"";position:absolute;inset:0;z-index:-1;background:#7d6d52;opacity:.24;-webkit-mask:var(--m-b);mask:var(--m-b)}
+.inkui :is(.sk-bar,.rwbar,.spbar,.fbar,.goal .bar)>i{border-radius:0;-webkit-mask:var(--m-b);mask:var(--m-b)}
+.inkui .sk-bar{height:16px}.inkui .sk-bar.big{height:24px}
+.inkui .sk-bar span,.inkui :is(.rwbar,.spbar,.fbar) span{color:#2a2016;text-shadow:var(--ink-halo)}
+.inkui .sk-bar span{font-size:11px}
+.inkui .rwbar,.inkui .fbar{height:22px}.inkui .spbar{height:28px}.inkui .spbar span{line-height:28px}
+.inkui .goal .bar{height:12px}
+.inkui .mbar{gap:4px}
+.inkui .mbar i{height:9px;border-radius:0;background:#dccfb2;-webkit-mask:var(--m-b);mask:var(--m-b)}.inkui .mbar i.on{background:#d3502f}
+.inkui #rw b{height:12px;background:none;border:0;border-image:none;border-radius:0;position:relative;isolation:isolate;overflow:visible}
+.inkui #rw b::before{content:"";position:absolute;inset:0;z-index:-1;background:#e9dfc8;opacity:.3;-webkit-mask:var(--m-b);mask:var(--m-b)}
+.inkui #rw i{background:linear-gradient(#8fd6b2,#4aa27d);-webkit-mask:var(--m-b);mask:var(--m-b)}
+
+/* --- 开庐七日：一笔淡墨，走过的那段是朱砂，路上摆四个药葫芦 --- */
+.inkui .svpts{background:none;border:0;border-radius:0}
+.inkui .sk-svpts{padding:6px 8px 20px}
+.inkui .svbar{height:11px;top:16px;background:none;border-radius:0;overflow:visible;isolation:isolate}
+.inkui .svbar::before{content:"";position:absolute;inset:0;z-index:-1;background:#7d6d52;opacity:.3;-webkit-mask:var(--m-b);mask:var(--m-b)}
+.inkui .svbar i{background:linear-gradient(90deg,#c9543a,#b8312a);-webkit-mask:var(--m-b);mask:var(--m-b)}
+.svbox .shp{display:block;height:42px;margin-top:-8px}
+.svbox .shp img{display:block;width:36px;height:42px;object-fit:contain;filter:drop-shadow(0 2px 2px #3a281440);-webkit-user-drag:none}
+.svbox.got .shp img{filter:grayscale(.9) brightness(1.18) contrast(.72)}
+.svbox.can .shp{animation:svshake 1.2s ease-in-out infinite}
+.svbox.can .shp img{filter:drop-shadow(0 0 6px #ffc83a) drop-shadow(0 2px 2px #3a281440)}
+.inkui .svbox em{color:#5b4024;margin-top:1px}
+
+/* 神将页的底色也换成宣纸色（原来是淡青），跟行囊、弹窗一套 */
+.inkui #v-heroes{background:linear-gradient(#f6f0e3,#ebe2cf)}
+/* --- 神将卡：画在一块刷出来的墨底上，边上透出品级的颜色 --- */
+.inkui :is(.hc,.pc){--rk:#3b7899;isolation:isolate;overflow:visible;border:0;border-radius:0;background:none;box-shadow:none}
+.inkui :is(.hc,.pc).r2{--rk:#7c559f}.inkui :is(.hc,.pc).r3{--rk:#bb8628}
+.inkui :is(.hc,.pc)::before{content:"";position:absolute;inset:-1.5px;z-index:-2;background:var(--rk);-webkit-mask:var(--m-p);mask:var(--m-p)}
+.inkui .hc img{inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);z-index:-1;-webkit-mask:var(--m-p);mask:var(--m-p)}
+.inkui .hc::after{inset:2px;height:auto;z-index:-1;background:linear-gradient(#0000 46%,#000c 96%);-webkit-mask:var(--m-p);mask:var(--m-p)}
+.inkui .hc .tm{top:4px;right:-3px;padding:4px 9px;border-radius:0;-webkit-mask:var(--m-s2);mask:var(--m-s2)}
+.inkui .hc .cp{left:1px;top:1px}
+.inkui .hgrid{gap:11px 10px}
+.inkui .pc::after{content:"";position:absolute;inset:2px;z-index:-1;background:#2a221c;-webkit-mask:var(--m-p);mask:var(--m-p)}
+.inkui .pc img{inset:2px;width:calc(100% - 4px);-webkit-mask:var(--ink-patch) center top/100% 131% no-repeat;mask:var(--ink-patch) center top/100% 131% no-repeat}
+.inkui .pcards{gap:8px;padding:4px}
+.inkui .fc img{padding:2px;border:0;border-radius:0;background:var(--r1);-webkit-mask:var(--m-p);mask:var(--m-p)}
+.inkui .fc.r2 img{background:var(--r2)}.inkui .fc.r3 img{background:var(--r3)}
+.inkui .rr .th{padding:2px;border:0;border-radius:0;background:var(--r1);-webkit-mask:var(--m-p);mask:var(--m-p)}
+.inkui .rr .th.r2{background:var(--r2)}.inkui .rr .th.r3{background:var(--r3)}
+
+/* --- 压在画面上的深色小牌（主线、城图按钮、提示、战力……）：一笔浓墨 --- */
+.inkui :is(.toast,.rctop span,.cback,.cclue,.bossTip,.campLow .rew,.party span,.rlist,#menuBtn,.chip,.pback){position:relative}
+.inkui .toast,.inkui .rcrate,.inkui .cback,.inkui .cclue,.inkui .fskip,.inkui .hpow,.inkui .harr,.inkui .bossTip,.inkui .rlist,.inkui .chip,.inkui .pback,.inkui .hback,.inkui .hban,.inkui .cbtns button,.inkui .rctop span,.inkui .campLow .rew,.inkui .party span,.inkui #quest,.inkui #rate,.inkui #menuBtn{isolation:isolate;background:none;border:0;border-radius:0;box-shadow:none}
+.inkui .toast::before,.inkui .rcrate::before,.inkui .cback::before,.inkui .cclue::before,.inkui .fskip::before,.inkui .hpow::before,.inkui .harr::before,.inkui .bossTip::before,.inkui .rlist::before,.inkui .chip::before,.inkui .pback::before,.inkui .hback::before,.inkui .hban::before,.inkui .cbtns button::before,.inkui .rctop span::before,.inkui .campLow .rew::before,.inkui .party span::before,.inkui #quest::before,.inkui #rate::before,.inkui #menuBtn::before{content:"";position:absolute;inset:-3px -8px;z-index:-1;pointer-events:none;background:var(--mo);opacity:.9;-webkit-mask:var(--m-s2);mask:var(--m-s2)}
+.inkui #quest{padding:8px 18px 8px 10px}
+.inkui #quest::before{inset:-3px -24px -3px -8px;opacity:.93;-webkit-mask:var(--m-s);mask:var(--m-s)}
+.inkui #qTitle{border-radius:0;padding:7px 11px;background:#b8352a;-webkit-mask:var(--m-s2);mask:var(--m-s2)}
+.inkui #quest.done{box-shadow:none}
+.inkui #quest.done::before{background:linear-gradient(90deg,#5a3f12,#8a6218);opacity:1}
+.inkui #quest.done #qProg{border-radius:0;padding:4px 11px;-webkit-mask:var(--m-s2);mask:var(--m-s2)}
+.inkui #quest.pop{animation:inkpop .5s}
+@keyframes inkpop{30%{transform:scale(1.05)}}
+.inkui .cbtns button.hint{animation:none}
+.inkui .cbtns button.hint::before{animation:inkhint 1.1s ease-in-out infinite}
+@keyframes inkhint{50%{background:#a87a1c}}
+.inkui #buildB em,.inkui #roster i{border-radius:0;padding:4px 7px;-webkit-mask:var(--m-d);mask:var(--m-d)}
+.inkui #menuBtn::before{background:#f4ead2;opacity:.16;inset:-1px -4px}
+.inkui .chip::before{background:#030c0c;opacity:.5;inset:0 -2px}
+.inkui .toast{padding:8px 18px}
+.inkui .toast::before{inset:-3px -12px;opacity:.95}
+.inkui .harr::before{inset:2px -4px;opacity:.62;-webkit-mask:var(--m-b3);mask:var(--m-b3)}
+.inkui .rlist::before{inset:-4px -6px;background:#140b05;opacity:.42;-webkit-mask:var(--m-p);mask:var(--m-p)}
+.inkui .campLow .rew{padding:7px 12px 6px 8px}
+.inkui .campLow .rew::before,.inkui .party span::before{inset:-5px -9px;-webkit-mask:var(--m-p2);mask:var(--m-p2);opacity:.78}
+.inkui .party span::before{background:#1d120a;opacity:.9}
+.inkui .bossTip{padding:2px 12px 2px 4px}
+.inkui .bossTip::before{opacity:.78}
+.inkui .bossTip img{border-radius:50%}
+.inkui .rcrate{top:112px!important}
+.inkui :is(.rcrate,.rctop span,.cback,.cclue)::before{background:#1d1108;opacity:.8}
+.inkui .cclue:disabled{opacity:.6}
+.inkui :is(.pback,.hback)::before{background:#eadcc0;opacity:1}
+.inkui .hback::before{inset:0 -6px;background:#dccaa6}
+.inkui .hban{border-radius:0;padding:14px 0 16px}
+.inkui .hban::before{inset:0 -5px;opacity:1;background:linear-gradient(#4f93c2,#25608c);-webkit-mask:var(--m-p);mask:var(--m-p)}
+.inkui .hban.r2::before{background:linear-gradient(#9468c8,#5b3190)}.inkui .hban.r3::before{background:linear-gradient(#e6b246,#a86e0c)}
+/* 右边一列入口的名字、招贤登场的“跳过” */
+.inkui .sic span{isolation:isolate;position:relative;border:0;border-radius:0;background:none}
+.inkui .sic span::before{content:"";position:absolute;inset:-2px -5px;z-index:-1;background:var(--mo);opacity:.92;-webkit-mask:var(--m-s2);mask:var(--m-s2)}
+.inkui .sic.tm span::before{background:#7a2a1c}
+.inkui .rcskip{isolation:isolate;border:0;border-radius:0;background:none}
+.inkui .rcskip::before{content:"";position:absolute;inset:-3px -8px;z-index:-1;background:#f4ead2;opacity:.18;-webkit-mask:var(--m-s2);mask:var(--m-s2)}
+/* 讨伐页的关卡：墨点，当前一关是一圈泥金圆相 */
+.inkui .nodes{gap:4px}
+.inkui .nodes i{isolation:isolate;min-width:30px;height:28px;border:0;border-radius:0;background:none;box-shadow:none}
+.inkui .nodes i::before{content:"";position:absolute;inset:-1px;z-index:-1;background:#5a625f;-webkit-mask:var(--m-d);mask:var(--m-d)}
+.inkui .nodes i.ok{background:none}.inkui .nodes i.ok::before{background:#33703a}
+.inkui .nodes i.b::after{right:-1px;top:-1px}
+.inkui .nodes .now{position:relative;isolation:isolate;width:52px;height:52px;clip-path:none;background:none}
+.inkui .nodes .now svg{width:52px;height:52px;padding:12px;clip-path:none;background:none}
+.inkui .nodes .now::before{content:"";position:absolute;inset:5px;z-index:-1;background:#2d2015;-webkit-mask:var(--m-d);mask:var(--m-d)}
+.inkui .nodes .now::after{content:"";position:absolute;inset:-3px;background:#eec25a;-webkit-mask:var(--m-o);mask:var(--m-o)}
+/* 布阵的敌我两条、底下的卡片区 */
+.inkui .vsb>div{position:relative;isolation:isolate;border-radius:0;background:none;clip-path:none;padding:0 14px}
+.inkui .vsb>div::before{content:"";position:absolute;inset:0 -10px 0 -4px;z-index:-1;background:#27658f;opacity:.93;-webkit-mask:var(--m-s);mask:var(--m-s)}
+.inkui .vsb .foe::before{inset:0 -4px 0 -10px;background:#a5332a;transform:scaleX(-1)}
+.inkui .vsb img{border-radius:50%;border-color:#f6ecd4}
+.inkui .pdock{border-top:0;isolation:isolate}
+.inkui .pdock::before{content:"";position:absolute;left:-3%;right:-4%;top:-8px;height:16px;z-index:-1;background:#1b1511;-webkit-mask:var(--m-b);mask:var(--m-b)}
+.inkui .fcards{gap:10px}
+
+/* --- 毛边宣纸：升级小卡、诊断、公堂、判决、属性格、技能、加速、宝物…… --- */
+.inkui :is(#lvup,#diag,.cpanel,.vcard,.hpanel .stat div,.hpanel .skill,.cpanel .skill,.spbox,.rtrs,.rcres .pull){background:none;border-style:solid;border-color:transparent;border-width:7px;border-radius:0;box-shadow:none;border-image:var(--ui-card) 40 fill / 14px / 3px stretch}
+.inkui #lvup{padding:5px 10px 7px}
+.inkui #diag{padding:5px 9px}
+.inkui .cpanel{padding:8px 10px 10px;border-image-width:20px;border-image-outset:6px}
+.inkui .vcard{padding:10px;border-image-width:20px;border-image-outset:6px}
+.inkui .verdict.no .vcard{border-color:transparent}
+.inkui .hpanel .stat div{padding:1px}
+.inkui .hpanel .skill{padding:3px 6px;margin:7px 0}
+.inkui .spbox{padding:4px 6px 8px}
+.inkui .spfree{border:0;border-radius:0;background:none;padding:4px 2px}
+.inkui .rtrs{padding:4px 10px;filter:drop-shadow(0 0 9px #ffcf4a99)}
+.inkui .hpanel{border-top:9px solid transparent;border-image:var(--ink-line) 22 0 0 / 9px 0 0 / 5px 0 0 stretch}
+.inkui .rcres .pull{padding:1px 0 3px;border-width:5px}
+.inkui .rcres .pull img:not(.resi){border-radius:0;padding:2px;background:var(--line);-webkit-mask:var(--m-p);mask:var(--m-p)}
+.inkui .rcres .pull.r1 img{background:var(--r1)}.inkui .rcres .pull.r2 img{background:var(--r2)}.inkui .rcres .pull.r3 img{background:var(--r3)}
+.inkui .rcres .pull .front{font-size:15px;margin-inline:-3px}
+.inkui .rcres .pull .front div{font-size:15px}
+.inkui .rcres .pull small{font:400 10px/1.35 var(--serif);letter-spacing:-.03em;white-space:normal}
+.inkui .rcres .pull .inner>.cover{border:0;border-radius:0;-webkit-mask:var(--m-p);mask:var(--m-p)}
+.inkui .rcres .pull.r3{filter:drop-shadow(0 0 6px #ffcf4a)}
+.inkui .pull.r3.shine{animation:inkshine 1.2s ease-out}
+@keyframes inkshine{0%{filter:drop-shadow(0 0 2px #ffcf4a) brightness(1.5)}60%{filter:drop-shadow(0 0 18px #ffcf4a)}}
+/* 要突出的那张卡（升级以后、生效中、宝箱）：原来的滤镜套在白纸上会发柠檬黄，换成一张米金的宣纸 */
+.inkui :is(.sk-cmp>div.up,.sk-duo>div.up,.sk-bond.on,.sk-row.fu,.sk-chest:not(.sk-got)),.inkui #sheet.nv .bcard.can{filter:none;border-image-source:var(--ui-card2)}
+/* 恭喜获得：物品放在一小块撕下来的宣纸上 */
+.inkui .gits span{isolation:isolate;border:0;border-radius:0;background:none;box-shadow:none;padding:11px 4px 10px}
+.inkui .gits span::before{content:"";position:absolute;inset:-2px -3px;z-index:-1;background:linear-gradient(#fbf5e6,#ecdfc0);-webkit-mask:var(--m-p);mask:var(--m-p)}
+/* 药庐建好的那张屋子图 */
+.inkui .sk-hero.room img{border:0;border-radius:0;box-shadow:none;-webkit-mask:var(--m-p2);mask:var(--m-p2)}
+
+/* --- 顶栏、底栏：边上是一笔刷过去的墨，不是直线 --- */
+.inkui #hud{position:relative;z-index:6;border-bottom:0}
+.inkui #hud::after{content:"";position:absolute;left:-3%;right:-5%;bottom:-7px;height:14px;z-index:-1;pointer-events:none;background:#143536;-webkit-mask:var(--m-b);mask:var(--m-b)}
+.inkui #nav{position:relative;z-index:6;border-top:0}
+.inkui #nav::before{content:"";position:absolute;left:-5%;right:-3%;top:-7px;height:14px;z-index:-1;pointer-events:none;background:#0d2627;-webkit-mask:var(--m-b);mask:var(--m-b);transform:scaleX(-1)}
+.inkui #nav button{isolation:isolate}
+.inkui #nav.ico button.on{background:radial-gradient(ellipse 58% 52% at 50% 36%,#e2b04140,#e2b04100 72%)}
+.inkui #nav.ico button.on::after{top:-3px;left:20%;right:20%;height:7px;border-radius:0;-webkit-mask:var(--m-b);mask:var(--m-b)}
+.inkui #nav button.hint{animation:none}
+.inkui #nav button.hint::before{content:"";position:absolute;inset:0 6%;z-index:-1;background:#e2b041;-webkit-mask:var(--m-b1);mask:var(--m-b1);animation:inkpulse 1.1s ease-in-out infinite}
+@keyframes inkpulse{0%,100%{opacity:.12}50%{opacity:.6}}
+/* 窄屏（320 宽）：字小一号、间距收一点，别折行 */
+@media (max-width:360px){
+  .inkui .rcbtns .btn,.inkui .rcbtns .btn.gold.big{font-size:19px;letter-spacing:0;padding-inline:4px;white-space:nowrap}
+  .inkui .rcbtns:not(.one){gap:16px}
+  .inkui .casebtns{gap:12px;padding:0 4px}.inkui .casebtns .btn,.inkui .casebtns .btn.go{font-size:16px;letter-spacing:0;white-space:nowrap}
+  .inkui .pbtns{gap:13px}.inkui .pbtns .btn{font-size:18px;letter-spacing:0;white-space:nowrap}
+  .inkui .vsb>div{padding:0 7px;gap:6px}.inkui .vsb b{font-size:17px;white-space:nowrap}.inkui .vsb img{width:40px;height:40px}
+  .inkui .campTop b{white-space:nowrap}
+  .inkui .spall{font-size:15.5px!important}
+  .inkui .svdays button{font-size:17px}
+  .inkui .sk-items{padding-left:0;gap:8px 9px}
+  .inkui .sk-sec{white-space:nowrap}.inkui .sk-sec small{min-width:0;overflow:hidden;text-overflow:ellipsis}.inkui .sk-sec .sk-mini{padding:5px 9px}
+  .inkui .sk-chg span{font-size:13.5px;white-space:nowrap}
+}
+/* <<< 水墨界面 */
