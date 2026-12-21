@@ -1020,3 +1020,419 @@ img.resi{object-fit:contain;flex:none;-webkit-user-drag:none;user-select:none}
 
 /* ===== 手机版（m01）：手机上（窄屏或触屏）去掉电脑上那圈画框，画面铺满整个屏幕 ===== */
 @media (max-width:600px),(pointer:coarse) and (max-width:900px){#app{border:0;box-shadow:none;border-radius:0}}
+
+/* ===== 新版弹窗（2026-12 弹窗重设计，方案和样板在 work/ui_sheets/）=====
+   openSheet(..., { kind }) 给 #sheet 加 .nv 和 .sk-card / .sk-tip / .sk-panel / .sk-list；sheetui.js 出模板。
+   只管带 .nv 的弹窗，旧弹窗照旧。界面动效关掉（卷宗 → 设置，<html class="nofx">）或系统减少动态效果时，动画都不播。 */
+#modal.sk-mid{align-items:center}
+#sheet.sk-card{width:min(92%,364px);max-height:86%}
+#sheet.sk-tip{width:min(88%,340px);max-height:80%}
+#sheet.sk-list{height:92%;max-height:92%}
+#sheet.nv{overflow-x:hidden}
+#modal:has(>#sheet.nv){background:radial-gradient(ellipse at 50% 45%,#0613146e,#061314cc)}
+html:not(.nofx) #modal:has(>#sheet.nv){backdrop-filter:blur(3px) saturate(.8)}
+#sheet.nv .sk-foot{position:sticky;bottom:-4px;z-index:2;margin:10px -10px -4px;padding:8px 12px 6px;display:flex;gap:12px;justify-content:center;align-items:center;
+  background:linear-gradient(#f3ecdf00,#f3ecdf 24%)}
+.sk-one{font-size:13.5px;color:#6b5f50;text-align:center;margin:-4px 0 10px;line-height:1.45}
+.sk-info{display:inline-grid;place-items:center;width:20px;height:20px;padding:0;border-radius:50%;border:1.5px solid #9a8a6c;background:none;color:#7d6c50;font:700 12px/1 var(--serif);vertical-align:-4px;margin-left:4px;cursor:pointer}
+.sk-tag{display:inline-block;padding:2px 9px;border-radius:9px;font-size:13px;font-weight:700;vertical-align:2px}
+.sk-tag.cap{background:#f6e2c4;color:#9a5a12;border:1px solid #e2b779}
+.sk-tag.lv{background:#1e6f73;color:#fbe6ae}
+.sk-tag.off{background:#efe5d0;color:#8f8475}
+.sk-sec{font:700 14px/1.2 var(--serif);color:#6a3a0a;margin:10px 0 6px;display:flex;align-items:center;gap:6px}
+.sk-sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#cbb994,#cbb99400)}
+.sk-sec small{font:600 12px/1 var(--serif);color:#8f8475}
+.sk-card9{border-style:solid;border-color:transparent;border-width:6px;border-image:var(--ui-card) 40 fill / 13px / 0 stretch}
+
+/* 喜报卡：上面一块光（慢慢转的光芒 + 呼吸的光芯），中间一行大字或一张图 */
+.sk-hero{position:relative;height:118px;margin:-6px -4px 4px;display:grid;place-items:center;overflow:hidden}
+.sk-hero::before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,#f6c25a3a 0 8deg,#f6c25a00 8deg 19deg);filter:blur(2.5px);
+  -webkit-mask:radial-gradient(circle,#000 18%,#0000 52%);mask:radial-gradient(circle,#000 18%,#0000 52%);animation:skspin 70s linear infinite}
+.sk-hero::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:radial-gradient(#fffaf0 0,#ffeab0d0 22%,#f7c66a66 46%,#f7c66a00 70%);animation:skcore 5s ease-in-out infinite}
+@keyframes skspin{to{transform:rotate(360deg)}}
+@keyframes skcore{50%{scale:1.1;opacity:.8}}
+.sk-hero img{position:relative;z-index:1;max-height:112px;max-width:72%;filter:drop-shadow(0 4px 6px #0004)}
+.sk-away{position:relative;z-index:1;text-align:center;font:400 38px/1 var(--brush);color:#7a3b12;text-shadow:0 1px 0 #fff}
+.sk-away small{display:block;font:600 13px/1.6 var(--serif);color:#6b5f50;margin-top:4px;text-shadow:none}
+/* 来源一行：图标 + 名字 + 右边按钮，下面一排物品格 */
+.sk-src{position:relative;display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:4px 8px;margin:0 0 8px;padding:6px 8px;
+  border-style:solid;border-color:transparent;border-width:6px;border-image:var(--ui-card) 40 fill / 13px / 0 stretch}
+.sk-src>img{width:40px;height:40px;object-fit:contain}
+.sk-src b{display:block;font:700 15px/1.2 var(--serif);color:#3a2e20}
+.sk-src small{display:block;font-size:12px;color:#8f8475;margin-top:1px}
+.sk-items{grid-column:1 / -1;display:flex;gap:6px;flex-wrap:wrap;padding-left:48px}
+/* 变化清单：图标 + 名称 + 旧值 → 新值（新值放大、绿色） */
+.sk-chg{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:2px 8px;padding:4px 6px;border-bottom:1px dashed #d8c9a8}
+.sk-chgs>.sk-chg:last-child{border-bottom:0}
+.sk-chg i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--serif);font-style:normal;color:#fff}
+.sk-chg span{font-size:14.5px;color:#4a3f31}
+.sk-chg em{font-style:normal;font-size:14px;color:#8f8475;white-space:nowrap}
+.sk-chg em b{font:700 19px/1 var(--serif);color:#1e7a46;margin-left:4px}
+.sk-chg em b::before{content:"→ ";font-size:13px;color:#b0a38a;font-weight:400}
+.sk-unl{display:flex;gap:8px;margin:8px 0 2px;flex-wrap:wrap;justify-content:center}
+.sk-unl>div{width:96px;text-align:center;padding:4px 2px;border-style:solid;border-color:transparent;border-width:6px;border-image:var(--ui-card) 40 fill / 13px / 0 stretch}
+.sk-unl img{width:60px;height:44px;object-fit:contain;display:block;margin:0 auto}
+.sk-unl small{display:block;font-size:11px;color:#9a5a12;font-weight:700}
+.sk-unl b{display:block;font:700 13px/1.3 var(--serif);color:#3a2e20}
+.sk-gift{display:flex;align-items:center;justify-content:center;gap:4px;margin:8px 0 0;font-size:13px;color:#6b5f50}
+.sk-gift svg,.sk-gift img{width:20px;height:20px}
+.sk-gift b{color:#1e7a46}
+.sk-hero.sm{height:88px}
+.sk-hero.sm img{max-height:84px}
+.sk-next{font-size:12.5px;color:#8f8475;text-align:center;margin:8px 0 0}
+
+/* 操作面板：头部图 + 一行说明 + 状态标签；现在 / 升级后两张卡；流民小卡；花费物品格 */
+.sk-head{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:center;margin:2px 0 8px}
+.sk-head>img{width:92px;height:80px;object-fit:contain;filter:drop-shadow(0 3px 3px #0003)}
+.sk-pop{position:absolute;z-index:63;max-width:270px;padding:8px 11px;border-radius:8px;background:#2b2418f0;color:#f6ecd6;font-size:13px;line-height:1.55;box-shadow:0 4px 14px #0006;pointer-events:none}
+.sk-head p{margin:0 0 4px;font-size:13px;color:#6b5f50;line-height:1.45}
+.sk-head p:last-child{margin:0}
+.sk-cmp{display:grid;grid-template-columns:1fr 22px 1fr;align-items:stretch;margin:6px 0 10px}
+.sk-cmp.one{grid-template-columns:1fr}
+.sk-cmp>div{padding:6px 8px;text-align:center;border-style:solid;border-color:transparent;border-width:6px;border-image:var(--ui-card) 40 fill / 13px / 0 stretch}
+.sk-cmp>div.up{filter:sepia(.25) saturate(1.3)}
+.sk-cmp small{display:block;font-size:12px;color:#8f8475}
+.sk-cmp b{display:block;font:700 22px/1.2 var(--serif);color:#3a2e20}
+.sk-cmp .up b{color:#1e7a46}
+.sk-cmp u{display:block;text-decoration:none;font-size:12px;color:#6b5f50;line-height:1.4}
+.sk-cmp>i{display:grid;place-items:center;font-style:normal;color:#b08a5a;font-size:18px}
+.sk-crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px}
+.sk-crew>div{flex:1;min-width:0;padding:4px 4px 5px;text-align:center;border-style:solid;border-color:transparent;border-width:6px;border-image:var(--ui-card) 40 fill / 13px / 0 stretch}
+.sk-crew>div.empty{opacity:.65}
+.sk-crew b{display:block;font:700 14px/1.3 var(--serif);color:#1e7a46;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-crew .off b{color:#8f8475}
+.sk-crew small{display:block;font-size:11px;color:#8f8475;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-crew button{margin-top:3px;font-size:12px;color:#a8392a;border:1px solid #e2b0a6;border-radius:4px;padding:1px 8px;background:#fff8}
+.sk-sec .sk-mini{margin-left:auto;order:2;font:700 12px/1 var(--serif);color:#1e6f73;border:1px solid #9cc2b8;border-radius:10px;padding:3px 9px;background:#fbf8f1}
+.sk-sec .sk-mini:disabled{color:#a59c8c;border-color:#d8cdb8}
+.sk-costs{display:flex;gap:8px;flex-wrap:wrap}
+.sk-costs .it.lack em{color:#ffb4a6}
+.sk-costs .it.lack{outline:2px solid #d9442b;outline-offset:1px}
+.sk-req{font-size:13px;color:#a8392a;margin:6px 0 0;line-height:1.5}
+.sk-req .ok{color:#1e7a46}
+.sk-dur{font-size:12px;color:#8f8475;margin:6px 0 0;line-height:1.5}
+.sk-dur b{color:#1e6f73}
+
+/* 列表页：顶上固定（统计、筛选），下面两列紧凑卡片 */
+.sk-sticky{position:sticky;top:-4px;z-index:2;margin:0 -10px;padding:0 10px 6px;background:linear-gradient(#f3ecdf 88%,#f3ecdf00)}
+.sk-stat{display:flex;justify-content:center;gap:8px;margin:0 0 8px;flex-wrap:wrap}
+.sk-stat span{padding:2px 10px;border-radius:10px;background:#efe5d0;font-size:13px;color:#6b5f50}
+.sk-stat b{color:#3a2e20}
+.sk-chips{display:flex;gap:6px;overflow:auto;padding-bottom:2px;scrollbar-width:none}
+.sk-chips button{flex:none;padding:3px 11px;border-radius:14px;border:1px solid #cbb994;background:#fbf8f1;font-size:13px;color:#6b5f50}
+.sk-chips button.on{background:#1e6f73;border-color:#1e6f73;color:#fbe6ae;font-weight:700}
+.sk-grp{display:flex;justify-content:space-between;box-sizing:border-box;width:100%;padding:0 2px;border:0;background:none;font:700 13px/1 var(--serif);color:#8f8475;margin:12px 0 6px;text-align:left}
+.sk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.sk-w{min-width:0;display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 6px;align-items:center;padding:4px 6px;border-style:solid;border-color:transparent;border-width:6px;border-image:var(--ui-card) 40 fill / 13px / 0 stretch}
+.sk-w i{grid-row:span 2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 var(--serif);font-style:normal;color:#fff}
+.sk-w b{display:flex;align-items:center;gap:3px;min-width:0;font:700 14px/1.2 var(--serif);color:#3a2e20;white-space:nowrap}
+.sk-w b span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.sk-w b u{flex:none;text-decoration:none;font-size:10.5px;color:#fff;background:#d49a1c;border-radius:3px;padding:0 3px}
+.sk-w small{font-size:11.5px;color:#6b5f50;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-w small em{font-style:normal;color:#1e7a46;font-weight:700}
+.sk-empty{text-align:center;color:#8f8475;font-size:13px;margin:16px 0}
+
+/* 说明卡：图标 + 三条要点，每条前面一个字的小方块 */
+.sk-tipic{width:76px;height:76px;margin:-2px auto 2px;display:block;object-fit:contain;filter:drop-shadow(0 3px 4px #0003)}
+.sk-pts{list-style:none;padding:0;margin:4px 0 0}
+.sk-pts li{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;padding:7px 2px;border-bottom:1px dashed #d8c9a8;font-size:14.5px;line-height:1.45;color:#3a2e20}
+.sk-pts li:last-child{border-bottom:0}
+.sk-pts li i{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;background:#efe5d0;font:700 14px/1 var(--serif);font-style:normal;color:#7a3b12}
+.sk-pts li b{color:#7a3b12}
+
+/* ---------- 第二批 19 个弹窗（2026-12-21）：喜报卡、说明卡、操作面板、列表页里新加的小件 ---------- */
+.sk-card9,.sk-duo>div,.sk-row,.sk-ware,.sk-bond,.sk-case,.sk-dex,#sheet.nv .mail,#sheet.nv .bcard{border-style:solid;border-color:transparent;border-width:6px;border-image:var(--ui-card) 40 fill / 13px / 0 stretch;border-radius:0}
+/* 两张并排的小卡（诊金 / 仁望、工种 / 加成） */
+.sk-duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 6px}
+.sk-duo>div{padding:4px 6px;text-align:center}
+.sk-duo>div.up{filter:sepia(.25) saturate(1.3)}
+.sk-duo small{display:block;font-size:12px;color:#8f8475}
+.sk-duo b{display:block;font:700 22px/1.2 var(--serif);color:#3a2e20}
+.sk-duo .up b{color:#1e7a46}
+.sk-duo u{display:block;text-decoration:none;font-size:11.5px;color:#8f8475}
+/* 施治几步串成一条；病症小标签（点了看望闻切） */
+.sk-steps{display:flex;align-items:center;justify-content:center;gap:2px;flex-wrap:wrap}
+.sk-steps span{display:inline-flex;align-items:center;gap:3px;padding:3px 7px 3px 3px;border-radius:14px;background:#efe5d0;font:700 13px/1.2 var(--serif);color:#3a2e20;white-space:nowrap}
+.sk-steps em{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;background:#1e6f73;color:#fbe6ae;font:700 11px/1 var(--serif);font-style:normal}
+.sk-steps i{font-style:normal;color:#b08a5a;font-size:12px}
+.sk-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:2px 0 4px}
+.sk-dis{padding:3px 11px;border-radius:13px;border:1px solid #cbb994;background:#fbf8f1;font:700 13px/1.2 var(--serif);color:#6a3a0a;cursor:pointer}
+.sk-hero.room{height:110px}
+.sk-hero.room img{max-height:100px;max-width:84%;border-radius:4px;border:2px solid #fffc;box-shadow:0 3px 8px #0004;filter:none}
+/* 流民卡：光里一个大字头像 */
+.sk-who{position:relative;z-index:1;display:grid;justify-items:center;gap:3px}
+.sk-who i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font:400 27px/1 var(--brush);font-style:normal;color:#fff;box-shadow:0 0 0 3px #fffb,0 3px 6px #0004}
+.sk-who b{font:400 25px/1.05 var(--brush);color:#3a2e20;text-shadow:0 1px 0 #fff}
+.sk-who .sk-tag{position:absolute;top:2px;left:calc(50% + 30px);white-space:nowrap}
+/* 疫兽占着：我方 / 敌方战力 */
+.sk-cmp.vs>i{font:400 20px/1 var(--brush);color:#9a2f22}
+.sk-cmp.vs b{font-size:21px}
+.sk-foe{display:block;width:34px;height:34px;margin:2px auto 0;border-radius:50%;object-fit:cover;border:2px solid #9a2f22;background:#dfe6e0}
+/* 招贤馆：等着收留的几位 */
+.sk-slots{grid-column:1 / -1;display:flex;align-items:center;gap:6px;padding-left:48px}
+.sk-slots i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px dashed #cbb994;font:700 12px/1 var(--serif);font-style:normal;color:#fff}
+.sk-slots i.on{border:0;background:#8a5a3a;box-shadow:0 1px 2px #0003}
+.sk-slots .sk-mini,.sk-mini{font:700 12px/1 var(--serif);color:#1e6f73;border:1px solid #9cc2b8;border-radius:10px;padding:4px 9px;background:#fbf8f1;white-space:nowrap}
+.sk-slots .sk-mini{margin-left:auto}
+/* 建造：卡片换成细边卡 */
+#sheet.nv .bcard{background:none;min-height:108px;padding:2px 2px 4px}
+#sheet.nv .bcard img{height:60px}
+#sheet.nv .bcard b{font:700 14px/1.25 var(--serif);color:#3a2e20}
+#sheet.nv .bcard small{font-size:11.5px;color:#8f8475}
+#sheet.nv .bcard.can{filter:sepia(.18) saturate(1.35)}
+#sheet.nv .bcard.can small{color:#1e7a46}
+#sheet.nv .bcard.fight small{color:#b8312a}
+#sheet.nv .bcard.busy small{color:#1e6f73}
+.sk-chips button{position:relative}
+.sk-chips em,.sk-seg em{position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:#d9442b;border:1.5px solid #fbf8f1}
+/* 药市：两列货架小卡（物品格、名字、还剩几次；下面价钱和“买”） */
+.sk-ware{min-width:0;display:grid;grid-template-columns:46px minmax(0,1fr);gap:1px 8px;align-items:start;padding:4px 6px}
+.sk-ware>.it{grid-row:1 / span 2}
+.sk-ware>b{min-width:0;font:700 14.5px/1.3 var(--serif);color:#3a2e20;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-ware>small{font-size:11px;color:#8f8475;line-height:1.35}
+.sk-ware>.sk-price{grid-area:3 / 1 / 4 / 3;justify-self:start;align-self:center;display:flex;align-items:center;gap:2px;font:700 13.5px/1 var(--serif);color:#6a3a0a}
+.sk-price svg,.sk-price img{width:18px;height:18px}
+.sk-price.lack{color:#d9442b;cursor:pointer}
+#sheet.nv .sk-ware>.btn.ink{grid-area:3 / 1 / 4 / 3;justify-self:end;align-self:center;min-height:34px;font-size:22px}
+.sk-ware.out{opacity:.6}
+.sk-frag b{font:400 22px/1 var(--brush);color:#7a3b12}
+.sk-coin svg,.sk-coin img{width:16px;height:16px;vertical-align:-3px}
+/* 羁绊：头像叠在一起、名字、加成 */
+.sk-bond{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;margin:0 0 6px;padding:3px 6px}
+.sk-bond.on{filter:sepia(.25) saturate(1.3)}
+.sk-faces{display:flex;padding-left:8px}
+.sk-face{width:34px;height:34px;margin-left:-8px;flex:none;filter:drop-shadow(0 1px 1px #0003)}
+.sk-bh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 6px;margin:0}
+.sk-bond b{font:700 14.5px/1.3 var(--serif);color:#3a2e20}
+.sk-bond b .sk-tag{font-size:11px;padding:1px 6px;vertical-align:1px}
+.sk-bond small{display:block;font-size:11.5px;color:#8f8475;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-bond em{font-style:normal;font-size:12.5px;font-weight:700;color:#1e7a46;white-space:nowrap}
+/* 奖池概率 */
+.sk-rates>div{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 2px;border-bottom:1px dashed #d8c9a8}
+.sk-rates>div:last-child{border-bottom:0}
+.sk-rates i{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;font:700 14px/1 var(--serif);font-style:normal;color:#fff}
+.sk-rates b{display:block;font:700 14.5px/1.3 var(--serif);color:#3a2e20}
+.sk-rates span small{display:block;font-size:11.5px;color:#8f8475;line-height:1.4}
+.sk-rates em{font:700 24px/1 var(--serif);font-style:normal;color:#7a3b12;white-space:nowrap}
+.sk-rates em small{font-size:13px;margin-left:1px}
+.sk-pity{font-size:12.5px;color:#6b5f50;margin:8px 0 0;line-height:1.6;text-align:center}
+.sk-pity b{color:#b5482e}
+/* 明镜堂案子：一案一行 */
+.sk-case{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;margin:0 0 6px;padding:4px 8px;text-align:left;background:none;font:inherit;color:inherit}
+.sk-case>i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--serif);font-style:normal;color:#fbe6ae;background:#7a3b2a}
+.sk-case b{display:block;font:700 14.5px/1.3 var(--serif);color:#3a2e20}
+.sk-case small{display:block;font-size:12px;color:#8f8475;line-height:1.4}
+.sk-case.lock{opacity:.55;cursor:default}.sk-case.lock>i{background:#a59c8c}
+.sk-case.done>i{background:#1e6f73}
+.sk-case .red{width:9px;height:9px;border-radius:50%;background:#d9442b;box-shadow:0 0 0 3px #fbe9e4}
+/* 线索回顾：原告 / 现场 / 被告三种颜色 */
+.sk-clue li[data-who="原告"] i{background:#f6e2c4;color:#9a5a12}
+.sk-clue li[data-who="现场"] i{background:#dcebe2;color:#1e6f73}
+.sk-clue li[data-who="被告"] i{background:#e8e0ef;color:#5a3a8a}
+.sk-clue small{display:block;font-size:12.5px;color:#8f8475;line-height:1.45}
+/* 列表里的一行：标题、小字、进度条、奖励格；右边按钮 / 进度 / 小印 */
+.sk-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;margin:0 0 6px;padding:4px 7px}
+.sk-rm{min-width:0}
+.sk-rm>b{display:block;font:700 14.5px/1.3 var(--serif);color:#3a2e20}
+.sk-rm>small{display:block;font-size:12px;color:#8f8475;line-height:1.4;margin-top:1px}
+.sk-rg{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.sk-rg .it{width:38px;height:38px}
+.sk-rg .it em{font-size:10.5px}
+.sk-bar{position:relative;height:14px;margin-top:5px;border-radius:7px;background:#e6dcc8;overflow:hidden;box-shadow:inset 0 1px 2px #0002}
+.sk-bar i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#3f8a5a,#74b06a)}
+.sk-bar span{position:absolute;inset:0;display:grid;place-items:center;font:700 10.5px/1 var(--serif);color:#3a2e20;text-shadow:0 0 2px #fff,0 0 3px #fff}
+.sk-bar.big{height:20px;border-radius:10px;margin:4px 0 2px}
+.sk-bar.big i{background:linear-gradient(90deg,#d49a1c,#e8b84a)}
+.sk-bar.big span{font-size:12px}
+.sk-prog{font:600 12.5px/1 var(--serif);color:#a0957f;white-space:nowrap;padding:0 4px}
+.sk-row.got .sk-rm{opacity:.55}
+.sk-row.off{opacity:.6}
+.sk-row.rw{grid-template-columns:36px minmax(0,1fr) auto}
+.sk-row .hlv{width:36px;height:33px;display:grid;place-items:center;padding-bottom:4px;font:800 14px/1 var(--serif);color:#fff;text-shadow:0 1px 1px #6a0a00;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 58'%3E%3Cpath d='M32 56C14 42 2 32 2 18 2 8 10 2 18 2c6 0 11 3 14 8 3-5 8-8 14-8 8 0 16 6 16 16 0 14-12 24-30 38z' fill='%23e0533a'/%3E%3C/svg%3E") center/contain no-repeat}
+.sk-row.fu{filter:sepia(.25) saturate(1.3)}
+.sk-row.fu .sk-rm>b{color:#9a5a12}
+/* 已领的小印（带印泥颗粒） */
+.sk-stp{flex:none;width:38px;height:38px;box-sizing:border-box;display:grid;place-items:center;margin:2px 6px 2px 2px;border:2px solid #b8312a;outline:1px solid #b8312a;outline-offset:2px;border-radius:4px;
+  color:#b8312a;font:400 15px/1 var(--brush);letter-spacing:-.05em;opacity:.85;transform:rotate(-10deg);
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.95'/%3E%3C/filter%3E%3Crect width='64' height='64' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.95'/%3E%3C/filter%3E%3Crect width='64' height='64' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask-size:64px;mask-size:64px}
+/* 宝箱一行（今日宝箱、限时宝箱） */
+.sk-chest{margin-top:8px;filter:sepia(.2) saturate(1.25)}
+.sk-chest.sk-got{filter:none}
+/* 仁望归心的顶上：大红心、心情、进度条、八段心情条 */
+.sk-rwtop{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:center;margin:0 0 6px}
+.sk-rwtop .heart{width:62px;height:56px}
+.sk-rwtop .heart b{font-size:22px}
+.sk-mood{display:block;font:400 22px/1.1 var(--brush);color:#7a3b2a;margin-bottom:3px}
+.sk-rwtop .mbar{margin:5px 0 0}
+/* 新官上任：大字倒计时 */
+.sk-timer{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 6px}
+.sk-timer img{width:44px;height:44px;object-fit:contain}
+.sk-timer small{display:block;font-size:12px;color:#8f8475}
+.sk-timer b{display:block;font:400 30px/1 var(--brush);color:#b5482e}
+.sk-timer b.out{font-size:22px;color:#8f8475}
+/* 开庐七日：宝箱进度条、七天页签挪进顶上固定的一块 */
+.sk-svpts{padding:4px 10px 22px;margin:0 0 2px}
+.sk-sticky .svdays{margin:4px 0 0}
+/* 书信 */
+#sheet.nv .mail{background:none;overflow:visible}
+#sheet.nv .mail.new .mhead b{color:#7a3b12}
+#sheet.nv .mhead{padding:4px 6px}
+#sheet.nv .mhead .face{width:40px;height:40px}
+#sheet.nv .mhead b{font:700 15px/1.3 var(--serif);color:#3a2e20}
+.mcar{flex:none;font-style:normal;color:#b0a38a;font-size:12px}
+#sheet.nv .mbody{padding:0 8px 4px;background:none;border-top:1px dashed #d8c9a8}
+#sheet.nv .mbody p{font-size:14px;line-height:1.75;color:#3a2e20}
+.mgifts{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mgifts .sk-rg{margin:0}
+#sheet.nv .mbody .btn.ink{width:auto;margin:0}
+/* 卷宗：五个页签（细线、下面一道朱红） */
+.sk-seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 0 6px;border-bottom:1px solid #d8c9a8}
+.sk-seg button{position:relative;min-height:36px;padding:0;background:none;border:0;font:700 15px/1 var(--serif);color:#8f8475}
+.sk-seg button.on{color:#3a2e20}
+.sk-seg button.on::after{content:"";position:absolute;left:24%;right:24%;bottom:-1px;height:3px;border-radius:2px;background:#c23a26}
+.sk-seg em{top:6px;right:14%}
+.sk-sub{margin:0 0 6px}
+/* 图鉴：两列小卡，点一张看介绍 */
+.sk-dex{min-width:0;display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 8px;align-items:center;padding:3px 6px;cursor:pointer}
+.sk-dex>svg,.sk-dex>.face{grid-row:span 2;width:40px;height:40px}
+.sk-dex.np{grid-template-columns:minmax(0,1fr);padding:5px 8px}
+.sk-dex b{min-width:0;font:700 14px/1.25 var(--serif);color:#3a2e20;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-dex small{min-width:0;font-size:11.5px;color:#8f8475;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-dex.off{opacity:.6}
+/* 说明：一块一块，点标题展开 */
+.sk-help ul{margin:0 0 8px;padding-left:1.2em}
+.sk-help li{margin:5px 0;font-size:13.5px;line-height:1.7;color:#3a2e20}
+/* 设置：一项一行，右边开关或按钮 */
+.sk-set{display:flex;align-items:center;gap:10px;padding:6px 2px;border-bottom:1px dashed #d8c9a8}
+.sk-set>div{flex:1;min-width:0}
+.sk-set b{display:block;font:700 14.5px/1.3 var(--serif);color:#3a2e20}
+.sk-set small{display:block;font-size:12px;color:#8f8475;line-height:1.45;margin-top:2px}
+.sk-set.end{justify-content:flex-end;border-bottom:0;padding:0 2px}
+.sk-sw{flex:none;position:relative;width:60px;height:30px;padding:0;border-radius:15px;border:1px solid #cbb994;background:#e6dcc8;cursor:pointer}
+.sk-sw i{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fbf8f1;box-shadow:0 1px 3px #0004;transition:left .25s cubic-bezier(.22,1,.36,1)}
+.sk-sw span{position:absolute;right:10px;top:50%;translate:0 -50%;font:700 12px/1 var(--serif);color:#8f8475}
+.sk-sw.on{background:#1e6f73;border-color:#1e6f73}
+.sk-sw.on i{left:32px}
+.sk-sw.on span{right:auto;left:10px;color:#fbe6ae}
+#sheet.nv .slider{font:700 14px/1.2 var(--serif);color:#3a2e20;margin:2px 2px 6px}
+#sheet.nv .slider b{color:#1e6f73}
+#sheet.nv textarea{border:1px solid #cbb994;border-radius:4px;background:#fbf8f1;margin:6px 0 0;font-size:12.5px}
+@media (max-width:360px){
+  .sk-duo b{font-size:19px}.sk-rates em{font-size:21px}.sk-seg button{font-size:14px}
+  .sk-timer b{font-size:26px}.sk-who b{font-size:23px}
+  #sheet.nv .sk-ware>.btn.ink{font-size:20px}
+  .sk-bond{margin-bottom:4px;padding:2px 6px}.sk-face{width:30px;height:30px}
+  .sk-ware{grid-template-columns:40px minmax(0,1fr);gap:1px 6px;padding:4px}.sk-ware>.it{width:40px;height:40px}
+  .ui-skin #sheet.nv>h2{font-size:23px;letter-spacing:.06em;text-indent:.06em}
+}
+
+/* ---------- 按钮“墨书朱印”：只有字；类型看墨色（主操作 浓墨，领取 石绿，前往 石青，次要 淡墨）
+   背景两层，只填在字里：① 一道窄光泽（平时停在字外，.sk-shine / 悬停时扫一遍）② 墨色 */
+#sheet.nv .btn.ink{position:relative;isolation:isolate;min-height:40px;padding:2px 8px;border:0;border-radius:0;box-shadow:none;overflow:visible;white-space:nowrap;cursor:pointer;
+  font:400 23px/1.15 var(--brush);letter-spacing:.06em;text-shadow:none;color:transparent;-webkit-text-fill-color:transparent;
+  --ink1:#3e6887;--ink2:#1b3852;
+  background:linear-gradient(100deg,#fff0 45%,#c4a37f 50%,#fff0 55%) 100% 0/300% 100% no-repeat,
+             linear-gradient(180deg,var(--ink1) calc(50% - .5em),var(--ink2) calc(50% + .5em)) 0 0/100% 100% no-repeat;
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 0 .6px color-mix(in srgb,var(--ink2) 60%,#0000)) drop-shadow(0 0 0 #3c281400);
+  transition:translate .45s cubic-bezier(.22,1,.36,1),scale .45s cubic-bezier(.22,1,.36,1),filter .45s ease-out}
+#sheet.nv .btn.ink.green{--ink1:#3f7a4d;--ink2:#1c4428}
+#sheet.nv .btn.ink.gold{--ink1:#4a3422;--ink2:#1b110a}
+#sheet.nv .btn.ink.ghost{--ink1:#8f7f68;--ink2:#6b5c48;font-size:21px}
+#sheet.nv .sk-foot .btn.ink{min-height:52px}
+#sheet.nv .sk-foot .btn.ink.gold{font-size:34px;letter-spacing:.12em}
+#sheet.nv .btn.ink:active{transform:none}
+#sheet.nv .btn.ink:focus-visible{outline:none}
+#sheet.nv .btn.ink:disabled{background:none;color:#b3a993;-webkit-text-fill-color:#b3a993;filter:none;cursor:default}
+#sheet.nv .btn.ink.done{font:600 14px/1 var(--serif);letter-spacing:.1em;color:#a0957f;-webkit-text-fill-color:#a0957f}
+/* 印文：御宝式朱文“济世之宝”，压在最后一个字的右下角 */
+#sheet.nv .btn.ink .sk-seal{display:inline-block;width:.82em;height:.82em;margin-left:-.08em;vertical-align:-.3em;color:#c23a26;opacity:.93;mix-blend-mode:multiply;overflow:visible;transform:rotate(var(--rot,-4deg))}
+#sheet.nv .sk-foot .btn.ink.gold .sk-seal{width:.76em;height:.76em;margin-left:-.12em;vertical-align:-.28em}
+#sheet.nv .btn.ink:disabled .sk-seal{opacity:.3;filter:grayscale(1)}
+@keyframes skshine{from{background-position:100% 0,0 0}to{background-position:0% 0,0 0}}
+#sheet.nv .btn.ink.sk-shine{animation:skshine 1.1s cubic-bezier(.45,.05,.35,1)}
+/* 悬停：字轻轻浮起、纸上落一点影子，墨上扫一遍光泽 */
+#sheet.nv .btn.ink.sk-hov:not(:disabled),#sheet.nv .btn.ink:focus-visible:not(:disabled){translate:0 -1.5px;scale:1.03;
+  filter:drop-shadow(0 0 .6px color-mix(in srgb,var(--ink2) 70%,#0000)) drop-shadow(0 3px 3px #3c281426);animation:skshine 1s cubic-bezier(.45,.05,.35,1)}
+/* 按下：字沉下去、影子贴紧 */
+#sheet.nv .btn.ink.sk-down:not(:disabled){translate:0 1px;scale:.97;filter:drop-shadow(0 0 .9px color-mix(in srgb,var(--ink2) 85%,#0000)) drop-shadow(0 1px 1px #3c281420);transition-duration:.12s}
+/* 刚盖完：印文先艳后定 */
+#sheet.nv .btn.ink.sk-stamped .sk-seal{animation:skstamp .9s cubic-bezier(.22,1,.36,1)}
+@keyframes skstamp{0%{filter:saturate(1.6) brightness(1.2);opacity:1;scale:1.03}100%{filter:none;opacity:.93;scale:1}}
+@media (max-width:360px){
+  .sk-head{grid-template-columns:70px 1fr;gap:8px;margin-bottom:4px}.sk-head>img{width:70px;height:60px}
+  .sk-cmp{margin:4px 0 6px}.sk-cmp b{font-size:19px}.sk-sec{margin:7px 0 5px}.sk-next{margin-top:6px}
+  #sheet.nv .sk-foot .btn.ink:not(.gold),#sheet.nv .sk-src .btn.ink{font-size:18px;letter-spacing:.03em}
+  #sheet.nv .sk-foot .btn.ink.gold{font-size:30px}
+}
+
+/* ---------- 玉玺（#skjade 挂在 #app 上，原点对准当前按钮的印文中心；--s 是印文边长） ---------- */
+#skjade{position:absolute;left:0;top:0;z-index:62;width:0;height:0;pointer-events:none;
+  --w:calc(var(--s,24px)*1.75);--h:calc(var(--s,24px)*.75);--foot:calc(var(--s,24px)*-.24);transform:translate(var(--x,0),var(--y,0))}
+#skjade.glide{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+#skjade .jd{position:absolute;left:calc(var(--w)/-2);bottom:var(--foot);width:var(--w);opacity:0;transform-origin:50% 100%;
+  transform:translateY(calc(var(--h)*-1 - 14px)) scale(.92);transition:opacity .3s ease-out,transform .55s cubic-bezier(.22,1,.36,1)}
+#skjade .jd img{display:block;width:100%;filter:drop-shadow(0 0 4px #cdf2e255) drop-shadow(0 1px 1px #1d3a3040)}
+#skjade .gl{position:absolute;inset:0;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;
+  background:linear-gradient(105deg,#fff0 42%,#fffffff0 50%,#fff0 58%) 150% 0/260% 100% no-repeat;mix-blend-mode:screen}
+#skjade .sh{position:absolute;left:calc(var(--s)*-.8);top:calc(var(--s)*-.36);width:calc(var(--s)*1.6);height:calc(var(--s)*.86);border-radius:50%;
+  background:radial-gradient(closest-side,#2e1a0c,#2e1a0c00);opacity:0;transform:scale(.55);filter:blur(3px);
+  transition:opacity .35s ease-out,transform .55s cubic-bezier(.22,1,.36,1),filter .35s}
+#skjade.show .jd{opacity:1;transform:translateY(calc(var(--h)*-1));animation:skfloat 2.8s ease-in-out .55s infinite}
+@keyframes skfloat{50%{translate:0 -2px}}
+#skjade.show .gl{animation:skjgl 1.2s .2s cubic-bezier(.45,.05,.35,1) both}
+@keyframes skjgl{from{background-position:150% 0}to{background-position:-50% 0}}
+#skjade.show .sh{opacity:.26;transform:scale(1)}
+#skjade.down .jd{opacity:1;transform:translateY(0) scale(1,.985);animation:none;transition:opacity .1s,transform .2s cubic-bezier(.5,-.7,.75,1)}
+#skjade.down .sh{opacity:.55;transform:scale(.78);filter:blur(1.2px);transition-duration:.2s}
+#skjade.lift .jd{transition:opacity .45s ease-out .1s,transform .6s cubic-bezier(.22,1,.36,1)}
+#skjade.show.lift .jd{transform:translateY(calc(var(--h)*-1 - 5px))}
+html.nofx #skjade{display:none}
+
+/* ---------- 领完一行：物品格变淡，按钮换成“已领取”，盖一枚有印泥颗粒的“已领”朱印 ---------- */
+.sk-got .it{opacity:.4;filter:grayscale(.7);transition:opacity .5s,filter .5s}
+.sk-got::after{content:"已领";position:absolute;right:14px;bottom:8px;width:46px;height:46px;box-sizing:border-box;display:grid;place-items:center;
+  border:2.5px solid #b8312a;outline:1px solid #b8312a;outline-offset:2px;border-radius:5px;color:#b8312a;font:400 19px/1 var(--brush);letter-spacing:-.05em;pointer-events:none;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.95'/%3E%3C/filter%3E%3Crect width='64' height='64' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.95'/%3E%3C/filter%3E%3Crect width='64' height='64' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask-size:64px;mask-size:64px;opacity:.88;transform:rotate(-12deg);animation:skseal .4s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes skseal{from{opacity:0;transform:rotate(-12deg) scale(1.3);filter:blur(2px)}}
+.it.sk-pick{animation:skpick .5s ease-out}
+@keyframes skpick{30%{filter:brightness(1.3) drop-shadow(0 0 6px #ffe08a);scale:1.08}}
+.chip.sk-hit>:first-child{animation:skchip .55s cubic-bezier(.22,1,.36,1)}
+@keyframes skchip{25%{scale:1.16;filter:brightness(1.35) drop-shadow(0 0 6px #ffe08a)}}
+.skfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:61}
+.skfly{position:absolute;left:0;top:0;z-index:62;width:28px;height:28px;margin:-14px 0 0 -14px;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 5px #ffe7a0) drop-shadow(0 2px 3px #0006)}
+.skfly>*{width:100%;height:100%;display:block}
+
+/* ---------- 进场 / 收起 ----------
+   喜报卡、说明卡像卷轴从中间展开；操作面板、列表页平稳升起；匾额像毛笔从左往右写出来；内容一条条浮上来，物品格一个个弹出。
+   右上角 × 等面板落定再淡出来（面板在动的时候，钉在面板角上的 × 会跳到左上角）。
+   收起由 ui.js 的 closeSheet 复制一份来播（.sk-ghost）：卷轴收拢 / 沉下去。 */
+html:not(.nofx) #sheet.sk-in:is(.sk-card,.sk-tip){animation:skunroll .52s cubic-bezier(.22,1,.36,1)}
+@keyframes skunroll{from{clip-path:inset(47% 0 47% 0);opacity:.35}to{clip-path:inset(0 0 0 0);opacity:1}}
+html:not(.nofx) #sheet.sk-in:is(.sk-panel,.sk-list){animation:skrise .42s cubic-bezier(.22,1,.36,1)}
+@keyframes skrise{from{transform:translateY(100%)}}
+html:not(.nofx) #sheet.sk-in>.close{animation:skfade .25s .46s backwards}
+@keyframes skfade{from{opacity:0;visibility:hidden}}
+html:not(.nofx) #sheet.sk-in>h2{animation:skwrite .55s .16s backwards}
+@keyframes skwrite{from{-webkit-mask:linear-gradient(90deg,#000 48%,#0000 52%) 100% 0/220% 100%;mask:linear-gradient(90deg,#000 48%,#0000 52%) 100% 0/220% 100%}
+  to{-webkit-mask:linear-gradient(90deg,#000 48%,#0000 52%) 0 0/220% 100%;mask:linear-gradient(90deg,#000 48%,#0000 52%) 0 0/220% 100%}}
+html:not(.nofx) #sheet.sk-in>:not(h2,.close,.sk-foot,.sk-hero){animation:skup .42s calc(.14s + var(--i,0)*.05s) cubic-bezier(.22,1,.36,1) backwards}
+html:not(.nofx) #sheet.sk-in>.sk-foot{animation:skup .42s .32s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes skup{from{opacity:0;transform:translateY(10px)}}
+html:not(.nofx) #sheet.sk-in .it{animation:skitem .36s calc(.3s + var(--j,0)*.04s) cubic-bezier(.34,1.5,.5,1) backwards}
+@keyframes skitem{from{opacity:0;scale:.86}}
+html:not(.nofx) #sheet.sk-in .sk-hero>*{animation:skink .6s .22s ease-out backwards}
+@keyframes skink{from{opacity:0;filter:blur(4px);scale:1.06}}
+#modal.sk-ghost{pointer-events:none;animation:skout .32s ease-in forwards}
+@keyframes skout{to{opacity:0}}
+#modal.sk-ghost #sheet:is(.sk-card,.sk-tip){animation:skrollup .32s cubic-bezier(.55,0,.75,.4) forwards}
+@keyframes skrollup{to{clip-path:inset(48% 0 48% 0)}}
+#modal.sk-ghost #sheet:is(.sk-panel,.sk-list){animation:sksink .32s cubic-bezier(.55,0,.75,.4) forwards}
+@keyframes sksink{to{transform:translateY(100%)}}
+#modal.sk-ghost .close{display:none}
+html.nofx #sheet.nv,html.nofx #sheet.nv *,html.nofx #sheet.nv ::before,html.nofx #sheet.nv ::after{animation:none!important;transition:none!important}
