@@ -2001,7 +2001,8 @@ html.inkui{--m-s:var(--ink-stroke) center/100% 100% no-repeat;--m-s2:var(--ink-s
 #pg .ypoem{position:absolute;right:22px;top:432px;font:400 25px/1.2 var(--brush);letter-spacing:.06em;white-space:nowrap;text-shadow:var(--halo);z-index:3}
 #pg .ystat{display:flex;justify-content:space-between;align-items:flex-end;font-size:13.5px;color:var(--mo2)}#pg .ystat b{font:400 29px/1 var(--brush);color:var(--mo)}
 /* 春兰、夏竹、秋菊：一笔一张小图，从根上洇开 */
-#pg .ybase{position:absolute;left:0;top:0;width:390px;height:540px;max-width:none;pointer-events:none;opacity:.92;-webkit-mask:linear-gradient(#0000,#000 44px);mask:linear-gradient(#0000,#000 44px)}
+#pg .ybase{position:absolute;left:0;top:0;width:390px;height:540px;max-width:none;pointer-events:none;opacity:.92;-webkit-mask:linear-gradient(#0000,#000 44px,#000 calc(100% - 46px),#0000);mask:linear-gradient(#0000,#000 44px,#000 calc(100% - 46px),#0000)}
+#pg :is(.y-year,.y-jiu) .ysc{-webkit-mask:linear-gradient(#0000,#000 12px);mask:linear-gradient(#0000,#000 12px)}
 #pg .yq{filter:none}
 #pg .yq .p{width:auto;height:auto;transform:translate(calc(var(--ox)*-1),calc(var(--oy)*-1)) rotate(var(--r)) scaleX(var(--f));transform-origin:var(--ox) var(--oy)}
 #pg .yq .p::before{display:none}
@@ -2095,6 +2096,9 @@ html.inkui{--m-s:var(--ink-stroke) center/100% 100% no-repeat;--m-s2:var(--ink-s
 #pg :is(.y-qingming,.y-duanwu,.y-qixi,.y-zhongqiu,.y-chongyang) .ysc{margin-top:calc(-58px - env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
 @media(max-width:374px){#pg :is(.y-qingming,.y-duanwu,.y-qixi,.y-zhongqiu,.y-chongyang) .ytop h1 small{display:none}}
 #pg .jqs{margin:0 -18px}
+#pg :is(.y-qingming,.y-duanwu,.y-qixi,.y-zhongqiu,.y-chongyang) .ytop h1 small{position:relative;font-weight:600;color:var(--mo)}#pg .y-qixi .ymile button:not(:last-child) img{height:auto;width:48px;margin:15px auto 13px}
+/* 题字、返回底下有树有山的那两页：字后头垫一小片宣纸，看得清 */
+#pg :is(.y-zhongqiu,.y-chongyang) .ytop h1 small::before,#pg .jqplay.p-chongyang .yback::before,#pg .jqplay.p-chongyang .hud:not(:empty)::before{content:"";position:absolute;inset:-9px -12px;z-index:-1;background:radial-gradient(closest-side,#f7efdf 30%,#f7efdfb0 62%,#f7efdf00)}#pg .jqplay.p-chongyang .hud{isolation:isolate}#pg .jqplay.p-chongyang .hud:not(:empty)::before{inset:-14px -22px}#pg .jqplay.p-chongyang .yback{isolation:isolate}#pg :is(.yp1,.ynote){text-wrap:pretty}#pg :is(.y-zhongqiu,.y-chongyang) .ytop h1{isolation:isolate}
 #pg .jqcv{position:absolute;left:0;top:0;width:390px;opacity:0;transition:opacity .7s;-webkit-mask:linear-gradient(#000 84%,#0000);mask:linear-gradient(#000 84%,#0000)}#pg .jqcv.in{opacity:1}
 #pg .jqlead{position:absolute;left:16px;top:74px;margin:0;writing-mode:vertical-rl;font:400 19px/1.42 var(--brush);letter-spacing:.06em;color:var(--mo);text-shadow:var(--halo);z-index:3}#pg .jqlead span{display:block;animation:ywrite .9s calc(.3s + var(--i,0)*.3s) both}#pg .jqlead span:nth-child(2){--i:1}#pg .jqlead span:nth-child(3){--i:2}#pg .jqlead span:nth-child(4){--i:3}#pg .jqlead span:nth-child(5){--i:4}#pg .same .jqlead span{animation:none}
 #pg .jqgo{position:relative;z-index:5;text-align:center;margin:-34px 0 10px;min-height:88px}
@@ -2112,7 +2116,7 @@ html.inkui{--m-s:var(--ink-stroke) center/100% 100% no-repeat;--m-s2:var(--ink-s
 #pg .jqplay .yback{position:absolute;left:14px;top:calc(8px + env(safe-area-inset-top,0px));z-index:3}
 #pg .jqplay .hud{position:absolute;right:18px;top:calc(18px + env(safe-area-inset-top,0px));font:400 27px/1 var(--brush);color:var(--mo);text-shadow:var(--halo);pointer-events:none}
 #pg .jqplay .how{position:absolute;left:24px;right:24px;bottom:calc(22px + env(safe-area-inset-bottom,0px));margin:0;text-align:center;text-wrap:balance;font:400 21px/1.35 var(--brush);color:var(--mo);text-shadow:var(--halo);pointer-events:none;transition:opacity .8s;animation:yin .8s .5s both}#pg .jqplay .how.off{opacity:0;animation:none}
-#pg .jqplay.p-duanwu .how{bottom:auto;top:15.5%}#pg .jqplay.p-qixi .say{top:52%}
+#pg .jqplay.p-duanwu .how{bottom:auto;top:15.5%}#pg .jqplay.p-qixi .say{top:71%}#pg .jqplay.p-zhongqiu .say{top:10.5%}
 body:has(.jqplay) #toasts{visibility:hidden}
 #pg:has(.jqplay.deep)>.yp{visibility:hidden}
 #pg .jqplay .say{position:absolute;left:0;right:0;top:15%;text-align:center;pointer-events:none;opacity:0;transition:opacity .4s}#pg .jqplay .say.on{opacity:1}
@@ -2127,7 +2131,7 @@ body:has(.jqplay) #toasts{visibility:hidden}
 #pg .jqplay .keys button{font:400 26px/1 var(--brush);color:var(--mo);min-height:48px;padding:10px 8px;text-shadow:var(--halo)}#pg .jqplay .keys button:active{scale:.93}
 #pg .jqplay.p-qixi{--mo:#f6edd8;--mo2:#cfd8ee;--halo:0 1px 6px #0b1530,0 0 12px #0b1530}#pg .jqplay.p-qixi .say.big b{color:#ffe3a0}#pg .jqplay.p-qixi .say b::before{background:#0d1a36;opacity:.7}
 #pg .jqplay .yveil{--mo:#231b14;--mo2:#6a5c49;--halo:1px 0 #f7f0e2,-1px 0 #f7f0e2,0 1px #f7f0e2,0 -1px #f7f0e2,0 0 5px #f7f0e2;background:linear-gradient(#0000 40%,#2a201455)}
-#pg .jqend{text-align:center}#pg .jqend h3{font-size:clamp(27px,8.4vw,34px);margin:6px 0 4px}#pg .jqend h3 span{display:inline-block}#pg .jqend p{margin:0 0 6px;font-size:14.5px;color:var(--mo2)}#pg .jqend .yits{justify-content:center;padding:8px 0 12px}
+#pg .jqend{text-align:center}#pg .ysheet.jqend h3{font-size:clamp(28px,8.8vw,38px);letter-spacing:.05em;margin:6px 0 4px}#pg .jqend h3 small{display:block;font:400 .78em/1.3 var(--brush);letter-spacing:.04em}#pg .jqend p{margin:0 0 6px;font-size:14.5px;color:var(--mo2)}#pg .jqend .yits{justify-content:center;padding:8px 0 12px}
 /* 买下 */
 #pg .yveil{position:absolute;inset:0;z-index:20;background:#2a201466;display:flex;align-items:flex-end;animation:yin .3s}
 #pg .ysheet{position:relative;width:100%;padding:34px 26px calc(20px + env(safe-area-inset-bottom,0px));isolation:isolate;animation:yup .55s cubic-bezier(.22,1,.36,1)}
