@@ -1,6 +1,8 @@
 /* 毛笔字体的 4 收了口，写得像 9，价钱、关数会看错：只把这一个字换成自己写的开口的 4（tools/mkfour.py） */
 @font-face{font-family:"BrushNum";src:url(data:font/woff2;base64,d09GMgABAAAAAAIIAAoAAAAAA6QAAAG/AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANAqCTIJHATYCJAMICwYABCAFYwcmG+UCYB6D424zXDzqJc+XGO5DaE2L56GrvT8zHXTcWEDRluZ+KoVlgQcatQPjdIDzKhKkg1B7KH+TB865iuBIbZ5tNDwV2112/uBN3S89TwO+oGGigR56zyJPIJTzaIoJBsY5dQiqqgmm38zvjWpO0mqgUTDgeRWgAzr409fiPrkAgPewWBWrPCY1e9hgpu7fc9a/BdYsGnMueFCEmnqQeDE6x7GUB4qRJJlm2boN1fdtU9dz1XegqWme0rmoq1AREpHKoBZl6/oDwHBEQ4Fa2Ab95DhIf/b+E4enqnRp9PRxca43Niuc24bWHr/SIbJqi0ssXG4dOx48fDjoKT28A94HwWtt+H9iIMhTWEVmeuf2ZiTk/lNn5yRcP/kt7O31dE12lpWxIjSgst8rhND85oagcTKWrya/vLic+f7Zdl9b7+XZTjwWySYdpj8lfjn8qCqPQK+WAyjw7QEAQXgGjf0heNlvHPArfHdeUMChAtNc1gKgKtbSF33IE2vwKyDG7LftQXFRFwrxmhMQEGMSfjEyVqUhATEDprguJnZjelZGrCMr6Q+t7wBopMuSIZZDliTuosTIkihMOhDGA9kWAA==) format("woff2");unicode-range:U+34}
-:root{color-scheme:light;--deep:#0f2a2c;--ink:#13292b;--jade:#1e6f73;--green:#3f9a7a;--leaf:#d7eadf;--panel:#eef6f1;--line:#b9d3c6;--red:#d9442b;--gold:#e2b041;--r1:#3d86b8;--r2:#8b56c0;--r3:#d49a1c;--brush:"BrushNum","Ma Shan Zheng","STKaiti","KaiTi",serif;--serif:"Noto Serif SC","Songti SC","SimSun",serif}
+/* 网页字体缺的生僻字 窫雚（tools/mkrare.py） */
+@font-face{font-family:"SerifRare";font-weight:400 700;src:url(data:font/woff2;base64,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) format("woff2");unicode-range:U+7AAB,U+96DA}
+:root{color-scheme:light;--deep:#0f2a2c;--ink:#13292b;--jade:#1e6f73;--green:#3f9a7a;--leaf:#d7eadf;--panel:#eef6f1;--line:#b9d3c6;--red:#d9442b;--gold:#e2b041;--r1:#3d86b8;--r2:#8b56c0;--r3:#d49a1c;--brush:"BrushNum","Ma Shan Zheng","STKaiti","KaiTi","SerifRare",serif;--serif:"SerifRare","Noto Serif SC","Songti SC","SimSun",serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{height:var(--ah,100%);margin:0;overscroll-behavior:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -167,7 +169,7 @@ textarea{width:100%;font:14px/1.4 monospace;border:1.5px solid var(--line);borde
 .slider{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-weight:700;margin:6px 0 12px}.slider b{color:var(--jade)}.slider input{grid-column:1/-1;width:100%;accent-color:var(--jade);height:28px}
 .banner{position:absolute;inset:0;z-index:40;display:grid;place-items:center;background:#061314b3;animation:tin .45s;cursor:pointer}
 .banner>div{text-align:center;color:#f4ead2;padding:28px 18px;width:100%;background:linear-gradient(90deg,transparent,#0d2627 18%,#0d2627 82%,transparent)}
-.banner b{display:block;font:400 clamp(36px,10vw,52px)/1.15 var(--brush);letter-spacing:.06em}
+.banner b{display:block;white-space:nowrap;font:400 clamp(36px,10vw,52px)/1.15 var(--brush);letter-spacing:.06em}
 .banner span{display:block;margin-top:10px;color:var(--gold);font:400 20px/1.3 var(--brush)}
 .banner.out{opacity:0;transition:opacity .45s}
 .credits{position:absolute;inset:0;z-index:45;background:#0b1f20;color:#f4ead2;overflow:hidden;display:flex;flex-direction:column;align-items:center}
@@ -1270,6 +1272,7 @@ html:not(.nofx) #modal:has(>#sheet.nv){backdrop-filter:blur(3px) saturate(.8)}
 .mcar{flex:none;font-style:normal;color:#b0a38a;font-size:12px}
 #sheet.nv .mbody{padding:0 8px 4px;background:none;border-top:1px dashed #d8c9a8}
 #sheet.nv .mbody p{font-size:14px;line-height:1.75;color:#3a2e20}
+#sheet.nv .mbody .mlate{display:block;margin:8px 0 -4px;font-size:12px;color:#8a7350}
 .mgifts{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .mgifts .sk-rg{margin:0}
 #sheet.nv .mbody .btn.ink{width:auto;margin:0}
@@ -2399,3 +2402,53 @@ html:not(.nofx) #diag{animation:pzcard .45s cubic-bezier(.22,1,.36,1)}
 :root #diag{padding:8px 14px 10px}
 :root #diag b{color:#a8392a}
 :root #diag p{color:#3a2e20}
+/* ======================================================== 疑难杂症、医案、见闻（2026-12 补内容）
+   看诊页：望、闻、问、切四个大字各占一行，点一下，那句话像刚写上去一样从左到右现出来；四样都看过，下面三个法子才亮。
+   没有框：行和行之间只有一道淡墨线（和别的列表一样用 --m-l） */
+.ya{margin:2px 0 0}
+.ya-r{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;width:100%;min-height:50px;padding:7px 2px 9px;border:0;background:none;text-align:left;font:inherit;color:#3a2e20}
+.ya-r::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:4px;pointer-events:none;background:#6b5a3e;opacity:.4;-webkit-mask:var(--m-l);mask:var(--m-l)}
+.ya-r i{font:400 31px/1 var(--brush);font-style:normal;text-align:center;color:#2b2118;opacity:.92;transition:opacity .35s,color .35s}
+.ya-r span{font:500 14px/1.5 var(--serif);color:#75695a}
+.ya-r.on i{opacity:1;color:#8a2f1c}
+.ya-r.on span{font-size:15px;color:#2f2418}
+button.ya-r.on span{animation:yaWrite .7s ease-out both}
+@keyframes yaWrite{from{-webkit-mask:linear-gradient(90deg,#000 0 0) 0/0 100% no-repeat;mask:linear-gradient(90deg,#000 0 0) 0/0 100% no-repeat}to{-webkit-mask:linear-gradient(90deg,#000 0 0) 0/100% 100% no-repeat;mask:linear-gradient(90deg,#000 0 0) 0/100% 100% no-repeat}}
+@media (hover:hover){button.ya-r:not(.on):hover i{opacity:1;color:#8a2f1c}button.ya-r:not(.on):hover span{color:#5a4a34}}
+button.ya-r:not(.on):active i{opacity:1;transform:scale(.94)}
+.ya-f{display:grid;justify-items:center;gap:1px;padding:8px 0 2px;opacity:.38;transition:opacity .5s}
+.ya-f.on{opacity:1}
+.ya-say{margin:0 0 3px;min-height:23px;font:500 15px/1.5 var(--serif);color:#4a3b28;text-align:center;text-wrap:balance}
+.ya+.ya-say{margin:9px 0 0}
+.ya-say.in{animation:yaIn .45s ease-out both}
+@keyframes yaIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.ya-say b{margin-right:8px;font:400 18px/1 var(--brush);color:#8a2f1c}
+#sheet.nv .ya-f .btn.ink{font-size:clamp(19px,6.3vw,23px);min-height:44px}
+/* 选错的：一笔划掉；选对的：旁边盖一方“对症” */
+.ya-f .btn.ink.ya-x{position:relative;opacity:.5}
+.ya-f .btn.ink.ya-x::before{content:"";position:absolute;z-index:1;left:-4px;right:-4px;top:50%;height:7px;margin-top:-3px;background:#2b2118;opacity:.75;-webkit-mask:var(--m-l);mask:var(--m-l);transform-origin:0 50%;animation:yaCut .28s ease-out both;transform:rotate(-1.4deg)}
+@keyframes yaCut{from{clip-path:inset(-4px 100% -4px 0)}to{clip-path:inset(-4px 0 -4px 0)}}
+#sheet.nv .ya-f .btn.ink.ya-ok{pointer-events:none;--ink1:#3f7a4d;--ink2:#1c4428}
+#sheet.nv .ya-f .btn.ink.ya-ok .sk-seal{visibility:hidden} /* 小印换成“对症”大印，位子留着 */
+.ya-seal{position:absolute;right:clamp(-13px,calc(320px - 100vw),0px);top:50%;margin-top:-24px;width:44px;height:44px;display:grid;place-items:center;border:2px solid #b8312a;outline:1px solid #b8312a;outline-offset:2px;border-radius:5px;color:#b8312a;-webkit-text-fill-color:#b8312a;letter-spacing:0;font:400 19px/1 var(--brush);font-style:normal;transform:rotate(-9deg);animation:yaSeal .38s cubic-bezier(.2,1.5,.5,1) both}
+@keyframes yaSeal{from{opacity:0;transform:rotate(-9deg) scale(1.9)}to{opacity:.9;transform:rotate(-9deg) scale(1)}}
+.ya-n{margin:10px 0 0;text-align:center;font-size:12px;color:#8f8475}
+/* 见闻：像翻一本册子 */
+.log{padding:2px 2px 10px}
+.log h4{margin:20px 0 8px;font:400 20px/1.2 var(--brush);color:#8a2f1c}
+.log h4:first-child{margin-top:4px}
+.log p{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;margin:0 0 9px;font:500 15px/1.65 var(--serif);color:#2f2418}
+.log p b{font:400 17px/1.45 var(--brush);color:#5a4326;text-align:right}
+.log p b small{display:block;font:500 11px/1.1 var(--serif);color:#8f8475}
+.log p.go span{grid-column:2}
+.lognew{display:inline-grid;place-items:center;width:19px;height:19px;margin:0 6px 0 0;vertical-align:-3px;font:400 13px/1 var(--brush);font-style:normal;color:#fff3e2;background:#b8312a;-webkit-mask:var(--m-d);mask:var(--m-d)}
+.inkui .sk-chips.cx6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:2px 0 4px;overflow:visible}
+.inkui .sk-chips.cx6 button{padding:4px 0;text-align:center}
+/* 病人站在小画左边的留白里 */
+#sheet.nv .ya-fig{display:block;height:118px;margin:4px 0 -6px 14px;padding:0;pointer-events:none}
+.ya-fig img{display:block;height:calc(var(--h) * 1.78px);max-height:118px;width:auto;filter:sepia(.22) saturate(.86) drop-shadow(0 3px 5px #3a2a1a33)}
+.nofx :is(.ya-r span,.ya-say,.ya-seal){animation:none!important}
+.nofx .ya-f .btn.ink.ya-x::before{animation:none!important}
+@media (prefers-reduced-motion:reduce){.ya-r span,.ya-say,.ya-seal,.ya-f .btn.ink.ya-x::before{animation:none!important}}
+@media (max-height:640px){#sheet.nv .ya-fig{height:78px}.ya-fig img{max-height:78px}.ya-r{min-height:44px;padding:4px 2px 6px}.ya-r.on span{font-size:14px}}
+@media (max-width:350px){.ya-seal{width:34px;height:34px;margin-top:-19px;font-size:15px}}
