@@ -2542,8 +2542,68 @@ html.eco .pz-art>.y{animation:none}
 #pg .qin{display:block;width:100%;box-sizing:border-box;margin:8px 0 2px;padding:9px 4px 14px;border:0;border-radius:0;outline:none;resize:none;background:linear-gradient(#e9dfc700,#e9dfc78c);font:400 16px/1.5 var(--serif);color:var(--mo);caret-color:var(--zhu);user-select:text;-webkit-user-select:text;position:relative;word-break:break-all;-webkit-mask:linear-gradient(#000 calc(100% - 26px),#0000 calc(100% - 6px));mask:linear-gradient(#000 calc(100% - 26px),#0000 calc(100% - 6px))}
 #pg .qin::placeholder{color:var(--mo2);opacity:.8}
 #pg .qwrap{position:relative}#pg .qwrap::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-2px;height:9px;background:var(--mo);opacity:.55;-webkit-mask:var(--m-l);mask:var(--m-l);transition:opacity .25s,background .25s;pointer-events:none}#pg .qwrap:focus-within::after{background:var(--zhu);opacity:.95}
-#pg .qgo{justify-content:flex-end;gap:18px;margin-top:8px}
+#pg .qgo{justify-content:flex-end;gap:18px;margin-top:8px}#pg .qgo .wait{opacity:.5;pointer-events:none}
 #pg .qid{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 4px}#pg .qid span{font-size:13px;color:var(--mo2)}#pg .qid b{display:block;font:700 25px/1.35 var(--serif);letter-spacing:.06em;color:var(--mo);white-space:nowrap;user-select:text;-webkit-user-select:text}
 #pg .qsel{user-select:text;-webkit-user-select:text;color:var(--zhu)}
 #pg .ygot .qbig{position:absolute;left:50%;top:44%;translate:-50% -50%;animation:ydrop 1.05s cubic-bezier(.3,1.35,.5,1) both;filter:drop-shadow(0 8px 10px #0b150f88)}#pg .ygot .qbig .vq{scale:1.9}
 @media(max-width:350px){#pg .qid b{font-size:22px}#pg .qbal h3{font-size:38px}}
+
+/* ======================== 登录页（2026-12-24，login.js）：晨雾里写着字，没有框；一笔墨线就是输入的地方 */
+#title.lgon .tText{padding-top:max(6.5vh,calc(env(safe-area-inset-top,0px) + 14px))}
+#title{overflow:clip} /* 雾画得比屏幕宽，不许被带着滚 */
+#title .lg{--mo:#231b14;--mo2:#5c4f3d;--zhu:#b8321f;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:stretch;gap:0;width:min(318px,84%);margin:auto auto max(5vh,calc(env(safe-area-inset-bottom,0px) + 14px));text-align:left;color:var(--mo)}
+#title .lg::before,#title .lg::after{content:"";position:absolute;z-index:-1;left:50%;translate:-50% 0;width:max(130%,560px);top:-92px;bottom:-130px;pointer-events:none;--mk:linear-gradient(#0000,#000 118px,#000 calc(100% - 118px),#0000);-webkit-mask:var(--mk);mask:var(--mk);
+  background:radial-gradient(60% 50% at 50% 50%,#f7f0e1 62%,#f7f0e1cc 82%,#f7f0e188)}
+#title .lg::after{top:-140px;bottom:auto;height:190px;--mk:none;background:radial-gradient(38% 44% at 24% 62%,#f7f0e1cc,#0000),radial-gradient(34% 36% at 72% 54%,#f7f0e1b8,#0000),radial-gradient(26% 26% at 50% 74%,#f7f0e1,#0000);animation:lgmist 11s ease-in-out infinite alternate}
+@keyframes lgmist{from{transform:translateX(-22px)}to{transform:translateX(22px)}}.nofx #title .lg::after,.eco #title .lg::after,#title.typing .lg::after{animation:none}
+#title .lg .btn.ink svg.sk-seal{position:static;inset:auto;width:.76em;height:.76em;margin-left:-.12em;vertical-align:-.28em}
+.lgf input::-ms-reveal,.lgf input::-ms-clear{display:none}
+#title .lg p{font-family:var(--serif);color:var(--mo2);background:none;margin:0;padding:0}
+.lg button:not(.btn),.lgp button:not(.btn){border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+.lg button:not(.btn):focus-visible,.lgp button:not(.btn):focus-visible{outline:2px solid #1e6f7388;outline-offset:3px;border-radius:6px}
+.lgt{display:flex;justify-content:center;gap:34px;margin-bottom:6px}
+.lgt button:not(.btn){min-width:88px;min-height:48px;font:400 31px/1 var(--brush);color:#8d7d66;isolation:isolate;transition:color .3s,scale .45s cubic-bezier(.22,1,.36,1)}
+.lgt button::before{content:"";position:absolute;inset:3px -14px;z-index:-1;background:#5d9a94;opacity:0;scale:.4 .9;transform-origin:0 50%;-webkit-mask:var(--m-w);mask:var(--m-w);transition:opacity .35s,scale .55s cubic-bezier(.22,1,.36,1)}
+.lgt button[aria-selected=true]{color:var(--mo)}.lgt button[aria-selected=true]::before{opacity:.5;scale:1}
+.lgf{position:relative;display:flex;align-items:center;gap:12px;min-height:54px;cursor:text}
+.lgf>span{flex:none;font:400 23px/1 var(--brush);color:var(--mo,#231b14)}
+.lgf input{flex:1;min-width:0;width:100%;height:46px;border:0;border-radius:0;outline:none;background:none;padding:0 2px;margin:0;font:400 17px/1.3 var(--serif);color:var(--mo,#231b14);caret-color:#b8321f;-webkit-appearance:none;appearance:none}
+.lgf input::placeholder{color:#8b7c66;opacity:.85}
+.lgf input:-webkit-autofill{-webkit-text-fill-color:#231b14;transition:background-color 99999s}
+.lgf>i{position:absolute;left:0;right:0;bottom:1px;height:9px;pointer-events:none;background:#6b5b45;opacity:.55;-webkit-mask:var(--m-l);mask:var(--m-l)}
+.lgf>i::after{content:"";position:absolute;inset:0;background:#1c1510;clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.3,.7,.2,1)}
+.lgf:focus-within>i{opacity:1}.lgf:focus-within>i::after{clip-path:inset(0)}
+html:not(.inkui) .lgf>i{height:2px}
+.lgf.no{animation:lgno .42s ease-out}.lgf.no>i::after{background:#b8321f;clip-path:inset(0)}
+@keyframes lgno{0%,100%{translate:0}20%{translate:-7px}45%{translate:6px}70%{translate:-3px}}
+.lgf .lge:not(.btn){flex:none;width:44px;height:44px;margin-right:-8px;font:400 19px/1 var(--brush);color:#1e6f73}
+#title .lg .lgw,.lgp .lgw{min-height:20px;margin:0;font:700 13.5px/1.4 var(--serif);color:#b8321f;text-align:center}
+.lgc:not(.btn){display:flex;align-items:center;gap:8px;min-height:44px;text-align:left}
+.lg .lgc span{font:400 13.5px/1.4 var(--serif);color:var(--mo2)}
+.lgc>i{flex:none;width:22px;height:22px;position:relative}.lgc>i::before,.lgc>i::after{content:"";position:absolute}
+.lgc>i::before{inset:0;background:#6b5b45;opacity:.75;-webkit-mask:var(--m-o);mask:var(--m-o)}
+.lgc>i::after{inset:4px;background:#b8321f;-webkit-mask:var(--m-d);mask:var(--m-d);scale:0;transition:scale .3s cubic-bezier(.3,1.6,.5,1)}.lgc[aria-checked=true]>i::after{scale:1}
+html:not(.inkui) .lgc>i::before{border:1.5px solid #6b5b45;border-radius:50%;background:none}html:not(.inkui) .lgc>i::after{border-radius:50%}
+#title .lg .btn.ink.gold{align-self:center;font-size:42px;letter-spacing:.12em;min-height:62px;min-width:150px;margin:2px 0 4px;color:transparent;border:0}
+#title .lg .btn.ink.gold::before{display:none}
+.lg.wait .btn.ink{opacity:.55}
+.lgl{display:flex;justify-content:center;flex-wrap:wrap;gap:0 22px}
+.lgl button:not(.btn){min-height:44px;font:400 14.5px/1 var(--serif);color:var(--mo2)}
+.lgl button:not(.btn)::after{content:"";position:absolute;left:-2px;right:-2px;bottom:9px;height:5px;background:#6b5b45;opacity:.5;-webkit-mask:var(--m-l);mask:var(--m-l)}
+.lgl #tGo:not(.btn){font-weight:700;color:#1e5f63}.lgl #tGo:not(.btn)::after{background:#1e6f73;opacity:.8}
+@media(hover:hover){.lgl button:hover{color:var(--mo)}.lgt button:hover{color:var(--mo)}}
+.lgme{text-align:center;padding:4px 0 2px}.lgme b{display:block;font:400 40px/1.15 var(--brush);color:var(--mo)}.lgme span{font:400 14.5px/1.5 var(--serif);color:var(--mo2)}
+#title .lg .tnote{font-size:12.5px;line-height:1.5;text-align:center}
+.lg.gone{opacity:0;translate:0 -8px;transition:opacity .26s,translate .26s}
+#title.bye{pointer-events:none;animation:lgbye .52s ease-in forwards}@keyframes lgbye{to{opacity:0;filter:blur(7px);scale:1.05}}
+/* 手机上打字：键盘占下半屏，这几行挪到上面 */
+#title .lg{transition:none}#title.typing :is(h1,.tText>p){display:none}#title.typing .tText{padding-top:max(26px,calc(env(safe-area-inset-top,0px) + 12px))}#title.typing .lg{margin:0 auto auto}
+@media(max-height:640px){#title.lgon .tText{padding-top:3.5vh}#title.lgon h1{font-size:46px}#title.lgon .tText>p{font-size:17px;margin-top:4px}.lgf{min-height:49px}.lgt{margin-bottom:0}#title .lg .btn.ink.gold{font-size:36px;min-height:54px}#title .lg .lgw{min-height:18px}#title .lg{margin-bottom:14px}}
+@media(max-width:350px){.lgl{gap:0 13px}.lgl button:not(.btn){font-size:13.5px}#title .lg{width:88%}.lgc:not(.btn) span{font-size:13px}}
+/* 方子、忘了密码、改密码（弹窗里） */
+.lgrx{display:flex;justify-content:center;gap:15px;padding:12px 0 10px}.lgrx b{writing-mode:vertical-rl;font:400 33px/1 var(--brush);letter-spacing:.12em;color:#231b14}
+.lgp{padding:0 4px}.lgh{display:grid;grid-template-columns:repeat(5,1fr);gap:0 2px;margin:8px 0 4px}
+.lgh button:not(.btn){min-height:44px;font:400 20px/1 var(--brush);color:#5c4f3d;isolation:isolate;transition:color .2s}
+.lgh button::before{content:"";position:absolute;inset:4px 1px;z-index:-1;background:#b8321f;opacity:0;scale:.5;-webkit-mask:var(--m-s2);mask:var(--m-s2);transition:opacity .2s,scale .35s cubic-bezier(.3,1.5,.5,1)}
+.lgh button[aria-pressed=true]{color:#fff3df}.lgh button[aria-pressed=true]::before{opacity:.95;scale:1}
+.nofx :is(.lgf>i::after,.lgt button::before,.lgh button::before,.lgc>i::after){transition:none}.nofx .lgf.no{animation:none}
