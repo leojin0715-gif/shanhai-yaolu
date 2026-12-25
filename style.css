@@ -879,7 +879,6 @@ img.resi{object-fit:contain;flex:none;-webkit-user-drag:none;user-select:none}
 @keyframes fnod{0%,100%{transform:none}38%{transform:translateY(3px) rotate(-3deg)}70%{transform:translateY(-1px)}}
 @media(prefers-reduced-motion:reduce){.hstage,.hfig.atk,.hslash,.hslash::before,.hslash::after,.rcshow,.rcone,.rcone *,.rcone::after,#tfig,.talk>.face{animation:none!important}}
 /* 济世城里的小人（d01）：画在城图 SVG 里，不挡点击、不挡拖动城图 */
-#v-city .clife,#v-city .clife *{pointer-events:none}
 
 /* ===== 界面改版（u01）：照原作把几样“玩具感”最重的部件换成更成熟的写法 =====
    按钮：小圆角长方形、按用途上色（金 = 这一屏最要紧的、蓝 = 前往 / 一般操作、绿 = 免费、红 = 上阵之类的重操作、灰 = 点不了）；
@@ -1299,6 +1298,7 @@ html:not(.nofx) #modal:has(>#sheet.nv){backdrop-filter:blur(3px) saturate(.8)}
 .sk-set b{display:block;font:700 14.5px/1.3 var(--serif);color:#3a2e20}
 .sk-set small{display:block;font-size:12px;color:#8f8475;line-height:1.45;margin-top:2px}
 .sk-set.end{justify-content:flex-end;border-bottom:0;padding:0 2px}
+.sk-set.sk-look{flex-wrap:wrap}.sk-set.sk-look>div:first-child{flex:1 1 100%}.sk-set.sk-look>.sk-seg{flex:1 1 100%;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 6px}
 .sk-sw{flex:none;position:relative;width:60px;height:30px;padding:0;border-radius:15px;border:1px solid #cbb994;background:#e6dcc8;cursor:pointer}
 .sk-sw i{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fbf8f1;box-shadow:0 1px 3px #0004;transition:left .25s cubic-bezier(.22,1,.36,1)}
 .sk-sw span{position:absolute;right:10px;top:50%;translate:0 -50%;font:700 12px/1 var(--serif);color:#8f8475}
@@ -2525,10 +2525,21 @@ button.ya-r:not(.on):active i{opacity:1;transform:scale(.94)}
 @media (prefers-reduced-motion:reduce){.ya-r span,.ya-say,.ya-seal,.ya-f .btn.ink.ya-x::before{animation:none!important}}
 @media (max-height:640px){#sheet.nv .ya-fig{height:78px}.ya-fig img{max-height:78px}.ya-r{min-height:44px;padding:4px 2px 6px}.ya-r.on span{font-size:14px}}
 @media (max-width:350px){.ya-seal{width:34px;height:34px;margin-top:-19px;font-size:15px}}
-/* ======== 省电模式（设置里开，2026-12-24 手机发烫）：弹窗底下不糊（每一帧都要重糊一遍，最费显卡），蒙得厚一点；小画里的雾停住 */
+/* ======== 三档“画面”（js/pace.js，2026-12-25 第二轮省电）：.lean 是均衡和省电（手机默认均衡），.eco 是省电，.rest 是十二秒没碰屏幕
+   一直不停的样式动画，手机每一下都要把整屏重合一遍：.lean 里改成一格一格走、慢一点；.rest 里全停住，手一碰就接着动 */
+html.lean .pz-art>.y{animation:none}
+html.lean .pz-art>.boat img{animation-timing-function:steps(9)}
+html.lean .camp.iw .chest .ring img{animation-timing-function:steps(6)}
+html.lean .inkui #nav button.hint::before,html.lean.inkui #nav button.hint::before{animation:inkpulse 1.8s steps(5) infinite}
+html.lean .inkui .cbtns button.hint::before,html.lean.inkui .cbtns button.hint::before{animation:inkhint 2s steps(4) infinite}
+html.lean #title .lg::after{animation-timing-function:steps(40)}
+html.lean #pg .ymist{animation-timing-function:steps(90)}
+html.lean #pg .ylan:not(.off) .sw::before,html.lean #pg .ylamp::before,html.lean #pg .ylamp::after,html.lean #pg .ylamp img{animation-timing-function:steps(10)}
+html.rest .pz-art>.boat img,html.rest .camp.iw .chest .ring img,html.rest .camp.iw .chest.full .ring::before,html.rest #title .lg::after,html.rest #pg .ymist,html.rest #pg .ylan .sw::before,html.rest #pg .ylamp,html.rest #pg .ylamp img,html.rest #pg .ylamp::before,html.rest #pg .ylamp::after,html.rest #pg .ymile .can img,html.rest #pg .yfl .p.next::after,html.rest .sk-hero::before,html.rest .sk-hero::after{animation-play-state:paused}
+html.rest.inkui #nav button.hint::before,html.rest.inkui .cbtns button.hint::before,html.rest.inkui .sk-mini.hint::before{animation:none;opacity:.45}
+/* 省电：弹窗底下不糊，蒙得厚一点；小画里的雾停住 */
 html.eco:root #modal:has(>#sheet.nv:not(.sk-talk)){background:#e9e0cdbd;backdrop-filter:none}
 html.eco:root .howpop{backdrop-filter:none}
-html.eco .pz-art>.y{animation:none}
 
 /* 小屏：结账单的图小一点，养十珍那几行挤一挤，行囊三个按钮排一行 */
 @media(max-width:350px){#pg .ysheet .hd{grid-template-columns:84px 1fr;gap:12px}#pg .ysheet .hd img{max-width:84px;max-height:110px}#pg .ysheet h3{font-size:34px}}
@@ -2607,3 +2618,50 @@ html:not(.inkui) .lgc>i::before{border:1.5px solid #6b5b45;border-radius:50%;bac
 .lgh button::before{content:"";position:absolute;inset:4px 1px;z-index:-1;background:#b8321f;opacity:0;scale:.5;-webkit-mask:var(--m-s2);mask:var(--m-s2);transition:opacity .2s,scale .35s cubic-bezier(.3,1.5,.5,1)}
 .lgh button[aria-pressed=true]{color:#fff3df}.lgh button[aria-pressed=true]::before{opacity:.95;scale:1}
 .nofx :is(.lgf>i::after,.lgt button::before,.lgh button::before,.lgc>i::after){transition:none}.nofx .lgf.no{animation:none}
+
+/* ======== 每日（卷宗第一页，2026-12-25 重做）：一枝横梅，五朵花跟着点数开；托付是一封短笺；小事一件一行 */
+.rcm{position:relative;margin:2px -14px 6px;aspect-ratio:900/471}
+.rcm .rcb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rcf{position:absolute;width:62px;height:62px;translate:-50% -50%;padding:0;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rcf.f0{left:23.8%;top:27%}.rcf.f1{left:41%;top:27%}.rcf.f2{left:45.6%;top:84%}.rcf.f3{left:59.4%;top:21%}.rcf.f4{left:82%;top:49%}
+.rcf .p{position:absolute;left:50%;top:50%;width:0;height:0;filter:drop-shadow(0 1px 1px #3a281433);scale:.62;transition:scale .5s cubic-bezier(.2,1.3,.4,1)}
+.rcf.on .p{scale:.95}.rcf.f4 .p{scale:.78}.rcf.f4.on .p{scale:1.24}
+.rcf .p i{position:absolute;left:-12px;top:-29px;width:24px;height:29px;transform-origin:50% 100%;transform:rotate(calc(var(--k)*72deg + 8deg))}
+.rcf .p i::before{content:"";position:absolute;inset:2px;background:#fbf4e4;border-radius:50% 50% 45% 45%/42% 42% 58% 58%}
+.rcf .p img{position:absolute;inset:0;width:100%;height:100%}
+.rcf .p .c{clip-path:circle(0% at 50% 100%);filter:saturate(1.3)}
+.rcf.on .p .c{clip-path:circle(125% at 50% 100%)}
+.rcf.new .p .c{animation:rcopen 1.2s calc(var(--k,0)*.1s + .2s) cubic-bezier(.2,.7,.3,1) backwards}
+.rcf .p::after{content:"";position:absolute;left:-5px;top:-5px;width:10px;height:10px;background:#d8a53a;opacity:0;-webkit-mask:var(--m-d);mask:var(--m-d)}
+.rcf.on .p::after{opacity:1}
+.rcf.ok::before{content:"";position:absolute;inset:-3px;background:var(--zhu,#b8312a);opacity:.5;-webkit-mask:var(--m-o);mask:var(--m-o);animation:rcring 1.7s ease-in-out infinite}
+.rcf.f4.ok::before{inset:-13px}
+.rcf em{position:absolute;left:50%;top:100%;translate:-50% -9px;font:400 17px/1 var(--brush);font-style:normal;color:#6b5d49;white-space:nowrap;text-shadow:0 0 3px #f6efe0,0 0 3px #f6efe0,0 0 5px #f6efe0}
+.rcf.f4 em{translate:-50% 0;font-size:19px}
+.rcf.ok em{color:#b8312a;font-size:20px}.rcf.got em{color:#a0957f;font-size:14px}
+.rcf:active .p{scale:.86}
+@keyframes rcopen{0%{clip-path:circle(0% at 50% 100%)}100%{clip-path:circle(125% at 50% 100%)}}
+@keyframes rcring{0%,100%{opacity:.22;scale:.92}50%{opacity:.6;scale:1.04}}
+html.lean .rcf.ok::before{animation-timing-function:steps(6)}
+html.rest .rcf.ok::before{animation-play-state:paused}
+.rcn{position:absolute;left:14px;bottom:2px;display:flex;align-items:flex-end;gap:6px}
+.rcn b{font:400 44px/.9 var(--brush);color:#221a13}
+.rcn span{font:600 12.5px/1.2 var(--serif);color:#7c6f5c;padding-bottom:3px}
+/* 托付：左边来人的头像，右边他说的话 */
+.rcw{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 12px;padding:12px 0 14px;isolation:isolate}
+.rcw::before{content:"";position:absolute;inset:0 -12px 2px;z-index:-1;pointer-events:none;background:#7fa89c;opacity:.2;-webkit-mask:var(--m-w);mask:var(--m-w)}
+.rcp{text-align:center}
+.rcp img{width:62px;height:62px;object-fit:cover;object-position:50% 20%;border-radius:50%;-webkit-mask:radial-gradient(closest-side,#000 86%,#0000);mask:radial-gradient(closest-side,#000 86%,#0000)}
+.rcp span{display:block;margin-top:2px;font:400 17px/1.1 var(--brush);color:#3a2e20}
+.rct p{margin:0 0 6px;font:500 14px/1.65 var(--serif);color:#4a3d2c}
+.rct p::before{content:"“"}.rct p::after{content:"”"}
+.rcg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+.rcw.got .sk-rm,.rcw.got .sk-rg{opacity:.55}
+:root #sheet.nv .sk-row.rcr{grid-template-columns:40px minmax(0,1fr) auto;gap:4px 10px}
+.rci{width:40px;height:40px;object-fit:contain;align-self:start;margin-top:2px}
+.sk-row.rcr.got .rci{opacity:.5}
+.rcr .sk-rm>b u,.rcw .sk-rm>b u{margin-left:7px;font:600 12px/1 var(--serif);text-decoration:none;color:#b8312a;white-space:nowrap}
+.rca{display:grid;justify-items:center;gap:3px}
+.rcs{min-height:30px;padding:0 8px;background:none;border:0;font:600 12.5px/1 var(--serif);color:#8a7a62;text-decoration:underline dashed #c9b894 1px;text-underline-offset:5px;cursor:pointer}
+.sk-row.rcr.new{animation:rcnew .7s ease-out}
+@keyframes rcnew{0%{opacity:0;translate:14px 0}100%{opacity:1;translate:0}}

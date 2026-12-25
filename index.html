@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&display=swap" media="print">
 <script>/* 谷歌字体的样式表先按“打印用”载入，载到了再换成屏幕用：字体站连不上、卡住的时候也不挡画面。这行 link 的写法别动，打包脚本要照着找 */
 { const f = document.querySelector("link[media=print]"), on = () => { f.media = "all"; }; if (f.sheet) on(); else f.addEventListener("load", on); }</script>
-<link rel="stylesheet" href="style.css?v=dbe8bd8189">
+<link rel="stylesheet" href="style.css?v=a69559752f">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0d2627">
 <meta name="mobile-web-app-capable" content="yes">
@@ -113,8 +113,8 @@
     <div id="rotate" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="20" y="8" width="24" height="44" rx="4" fill="none" stroke="#f4ead2" stroke-width="3"/><circle cx="32" cy="46" r="2" fill="#f4ead2"/><path d="M50 24a20 20 0 0 1-4 18" fill="none" stroke="#e2b041" stroke-width="3"/><path d="M42 40l4 3 2-5" fill="none" stroke="#e2b041" stroke-width="3"/></svg><p>把手机竖过来玩</p></div>
   </main>
 </div>
-<script src="catalog.js?v=dbe8bd8189" defer></script>
-<script src="app.js?v=dbe8bd8189" defer></script>
-<script>if ("serviceWorker" in navigator && isSecureContext) addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(r => r.active.postMessage({ v: "dbe8bd8189" })).catch(() => {}));</script>
+<script src="catalog.js?v=a69559752f" defer></script>
+<script src="app.js?v=a69559752f" defer></script>
+<script>if ("serviceWorker" in navigator && isSecureContext) addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(r => r.active.postMessage({ v: "a69559752f" })).catch(() => {}));</script>
 </body>
 </html>
