@@ -2805,3 +2805,20 @@ html.nofx .hsb *,html.nofx #kg *,html.rest .hsb *{animation:none!important}html.
 @media(max-width:350px){#pg .cbt{zoom:.82}#pg .cbm{font-size:13px;padding:6px 10px 6px 8px;gap:2px}#pg .cbm img,#pg .cbm svg{width:18px;height:18px}#pg .y-bao .ytop h1{font-size:27px;letter-spacing:0}#pg .cbs span{font-size:12.5px}#pg .cbs div{gap:9px}#pg .cbf{padding:0 16px 14px}#pg .cbf h3{margin-bottom:6px;font-size:25px}.cbr{grid-template-columns:54px 1fr auto;gap:0 8px}.cbr .p{width:54px;height:54px}.cbr .p img{max-width:46px;max-height:46px}.cbr b{font-size:20px}.cbr .btn.ink{font-size:19px}}
 @media(max-height:740px){#pg .cbt{zoom:.8}#pg .cbsay{margin-bottom:8px}}
 @media(max-height:640px){#pg .cbt{zoom:.64}#pg .cbsay{font-size:13px;margin-bottom:5px}#pg .cbk{gap:5px 14px}#pg .cbw{margin-top:7px}.hwear{scale:.66;transform-origin:100% 0;top:36.5%;right:6px}.harr.r{top:25%}.harr.l{top:32%}}
+
+/* ======================================================== 开场《一笔》（2026-12-26，js/kaichang.js）：盖住整屏；最后门开了，底下是药庐 */
+html.kc0 #app{background:#e9e1cf}html.kc0 #app>*{visibility:hidden}
+#kai{position:absolute;inset:0;z-index:45;overflow:hidden;background:#e9e1cf;touch-action:none;transition:opacity .5s}
+#kai canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}#kai.go canvas{opacity:1}
+#kai.out{background:none}#kai.bye{opacity:0;pointer-events:none}
+html.kc0 #app::before,#kai::before{content:"研墨";position:absolute;left:50%;top:46%;translate:-50% -50%;visibility:visible;font:400 24px/1 var(--brush);letter-spacing:.3em;text-indent:.3em;color:#3a3026;opacity:0;animation:kcmo 2.6s ease-in-out .9s infinite}
+#kai.go::before,#kai.bye::before{display:none}@keyframes kcmo{50%{opacity:.62}}
+#kai .kb{position:absolute;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 8px);display:flex;gap:4px;color:#2c241b;transition:color .8s}
+#kai .kb button{all:unset;box-sizing:border-box;cursor:pointer;min-width:56px;min-height:48px;padding:0 10px;display:grid;place-items:center;font:400 20px/1 var(--brush);letter-spacing:.08em;opacity:.66;transition:opacity .4s;text-shadow:0 0 6px #efe8d8,0 0 12px #efe8d8}
+#kai .kb button:hover,#kai .kb button:active{opacity:1}#kai .kb button:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:6px}
+#kai .kb [data-acct]{margin-left:auto}#kai .kb button.x{opacity:0;pointer-events:none}
+#kai.n .kb{color:#f1e8d4}#kai.n .kb button{text-shadow:0 0 6px #0b0f10,0 0 12px #0b0f10}
+#kai .kw{position:absolute;right:calc(max(10px,env(safe-area-inset-right,0px)) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 22px);margin:0;font:400 19px/1 var(--brush);letter-spacing:.1em;color:#3a3026;opacity:.7;pointer-events:none}#kai .kw b{font-weight:400}#kai .kw[hidden]{display:none}
+/* 门开着的那几秒只有院子；看清楚了，界面再淡淡地出来 */
+#app{transition:background-color 1.1s}#hud,#view>#quest,#rate{transition:opacity 1.1s}
+#app.kcin{background-color:#cbc4b4}#app.kcin #hud,#app.kcin #quest,#app.kcin #rate,#app.kcin #sideic,#app.kcin #toasts{opacity:0}
