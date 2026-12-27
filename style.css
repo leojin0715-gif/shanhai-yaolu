@@ -2809,6 +2809,8 @@ html.nofx .hsb *,html.nofx #kg *,html.rest .hsb *{animation:none!important}html.
 /* ======================================================== 开场《一笔》（2026-12-26，js/kaichang.js）：盖住整屏；最后门开了，底下是药庐 */
 html.kc0 #app{background:#050507}html.kc0 #app>*{visibility:hidden}
 #kai{position:absolute;inset:0;z-index:45;overflow:hidden;background:#050507;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:opacity .5s}
+/* 旧画（js/jiuhua.js） */
+#jiuhua{position:absolute;inset:0;z-index:70;background:#0b0a0a;opacity:1;transition:opacity .5s;animation:jiuin .35s ease-out;touch-action:none}#jiuhua canvas{width:100%;height:100%;display:block}#jiuhua.out{opacity:0;pointer-events:none}@keyframes jiuin{from{opacity:0}}
 #kai canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}#kai.go canvas{opacity:1}
 #kai.out{background:none}#kai.bye{opacity:0;pointer-events:none}
 /* 还没下完的时候：黑里一点火星，和片子开头那一点是同一点 */
