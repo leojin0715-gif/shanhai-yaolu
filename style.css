@@ -2812,7 +2812,7 @@ html.kc0 #app{background:#050507}html.kc0 #app>*{visibility:hidden}
 #kai canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}#kai.go canvas{opacity:1}
 #kai.out{background:none}#kai.bye{opacity:0;pointer-events:none}
 /* 还没下完的时候：黑里一点火星，和片子开头那一点是同一点 */
-html.kc0 #app::before,#kai::before{content:"";position:absolute;left:50%;top:44%;width:92px;height:92px;translate:-50% -50%;visibility:visible;border-radius:50%;background:radial-gradient(circle,#ffcf8a 0 2px,#ffb05a80 3px,#f98c3c38 26%,#ec6e2c12 60%,#0000 72%);opacity:0;animation:kcmo 3s ease-in-out .5s infinite}
+html.kc0 #app::before,#kai::before{content:"";position:absolute;left:50%;top:44%;width:92px;height:92px;translate:-50% -50%;visibility:visible;border-radius:50%;background:radial-gradient(circle,#ffcf8a 0 2px,#ffb05a80 3px,#f98c3c38 26%,#ec6e2c12 60%,#0000 72%);opacity:.32;animation:kcmo 3s ease-in-out .5s infinite}
 #kai.go::before,#kai.bye::before{display:none}@keyframes kcmo{50%{opacity:.9}}
 #kai .kb{position:absolute;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 8px);display:flex;gap:4px;color:#2c241b;transition:color .8s}
 #kai .kb button{all:unset;box-sizing:border-box;cursor:pointer;min-width:56px;min-height:48px;padding:0 10px;display:grid;place-items:center;font:400 20px/1 var(--brush);letter-spacing:.08em;opacity:.66;transition:opacity 1.2s;text-shadow:0 0 6px #efe8d8,0 0 12px #efe8d8}
@@ -2820,7 +2820,7 @@ html.kc0 #app::before,#kai::before{content:"";position:absolute;left:50%;top:44%
 #kai .kb button:hover,#kai .kb button:active{opacity:1}#kai .kb button:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:6px}
 #kai .kb [data-acct]{margin-left:auto}#kai .kb button.x{opacity:0;pointer-events:none}
 #kai.n .kb{color:#f1e8d4}#kai.n .kb button{text-shadow:0 0 6px #0b0f10,0 0 12px #0b0f10}
-#kai .kw{position:absolute;right:calc(max(10px,env(safe-area-inset-right,0px)) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 22px);margin:0;font:400 19px/1 var(--brush);letter-spacing:.1em;color:#3a3026;opacity:.7;pointer-events:none}#kai .kw b{font-weight:400}#kai .kw[hidden]{display:none}
+#kai .kw{position:absolute;right:calc(max(10px,env(safe-area-inset-right,0px)) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 22px);margin:0;font:400 19px/1 var(--brush);letter-spacing:.1em;color:#3a3026;opacity:.7;pointer-events:none}#kai .kw b{font-weight:400}#kai .kw[hidden]{display:none}#kai .kw.d{left:0;right:0;top:calc(44% + 62px);bottom:auto;text-align:center;color:#f0cf9f;opacity:.62}
 /* 门开着的那几秒只有院子；看清楚了，界面再淡淡地出来 */
 #app{transition:background-color 1.1s}#hud,#view>#quest,#rate{transition:opacity 1.1s}
 /* 门开着、界面还没出来的时候，院子顶上那条边化在雾里 */
