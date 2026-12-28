@@ -2834,3 +2834,13 @@ html.kc0 #app::before,#kai::before{content:"";position:absolute;left:50%;top:44%
 /* 门开着、界面还没出来的时候，院子顶上那条边化在雾里 */
 #v-clinic::after{content:"";position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(#cbc4b4 8%,#cbc4b400);pointer-events:none;opacity:0;visibility:hidden;transition:opacity 1.1s,visibility 0s 1.1s}#app.kcin #v-clinic::after{opacity:1;visibility:visible;transition:none}
 #app.kcin{background-color:#cbc4b4}#app.kcin #hud,#app.kcin #quest,#app.kcin #rate,#app.kcin #sideic,#app.kcin #toasts{opacity:0}
+
+/* 门外的人（men.js）：碗底下压着的纸条；回来那行“昨晚守灯” */
+.menzi{position:absolute;inset:0;z-index:72;border:0;padding:0;background:rgba(7,9,12,.46);display:grid;place-items:center;cursor:pointer;animation:yein .35s ease both;transition:opacity .38s}
+.menzi.out{opacity:0;pointer-events:none}
+.menzi span{display:flex;flex-direction:column;align-items:center;padding:34px 26px 38px;background:linear-gradient(97deg,#d9c493,#e8d7ab 38%,#dcc894 72%,#cdb67f);clip-path:polygon(3% 1%,38% 0,71% 1.4%,98% .4%,99% 27%,97.4% 58%,99.4% 98%,64% 99.2%,33% 98%,1.4% 99.6%,2.4% 66%,.4% 31%);filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));transform:rotate(-2.6deg);animation:menzi .6s cubic-bezier(.2,.9,.3,1) both}
+.menzi b{font:400 29px/1.16 var(--brush);color:#2a2019;transform:translateX(var(--y)) rotate(var(--r));animation:menzib .5s ease both;opacity:0}
+@keyframes menzi{from{transform:rotate(3deg) translateY(26px) scale(.94);opacity:0}}
+@keyframes menzib{to{opacity:.92}}
+.sk-away small q{quotes:none;display:block;color:#7a2b18}
+#app.men #quest{opacity:0;pointer-events:none}
