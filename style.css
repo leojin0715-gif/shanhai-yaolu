@@ -2818,7 +2818,7 @@ html.kc0 #app{background:#050507}html.kc0 #app>*{visibility:hidden}
 /* 松手（js/song.js，2026-12-28）：第 25 关“同一盏灯”、第 30 关打赢以后。跟 #heng 一套 */
 #song{position:absolute;inset:0;z-index:71;background:#0b0a0a;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:opacity .9s;cursor:pointer}#song.out{opacity:0;pointer-events:none}#song canvas{width:100%;height:100%;display:block}
 #song p{position:absolute;margin:0;font-family:"SongZi","Ma Shan Zheng","KaiTi",serif;color:#f6ead2;text-shadow:0 0 14px #000,0 0 5px #000,0 1px 5px #000c;pointer-events:none}
-#song .cap{top:12%;writing-mode:vertical-rl;font-size:clamp(31px,8.6vmin,48px);line-height:1.16;letter-spacing:.1em;max-height:62%;opacity:0;transition:opacity .7s}#song .cap.on{opacity:1}#song .cap.l{left:max(6%,calc(50% - 250px))}#song .cap.r{right:max(6%,calc(50% - 250px))}
+#song .cap{top:max(12%,calc(env(safe-area-inset-top,0px) + 56px));writing-mode:vertical-rl;font-size:clamp(31px,8.6vmin,48px);line-height:1.16;letter-spacing:.1em;max-height:62%;opacity:0;transition:opacity .7s}#song .cap.on{opacity:1}#song .cap.l{left:max(6%,calc(50% - 250px))}#song .cap.r{right:max(6%,calc(50% - 250px))}
 #song .cap b{font-weight:400;animation:hengzi .9s both}#song .cap .kg{animation:none;opacity:0;font-size:.55em}#song .cap i{font-style:normal;font-size:.58em;letter-spacing:.1em;opacity:.86;margin-inline-end:.8em;animation:hengzi .9s both}
 #song .hint{left:0;right:0;bottom:calc(3.4% + env(safe-area-inset-bottom));text-align:center;font-size:27px;letter-spacing:.16em;opacity:0;transition:opacity .45s}#song .hint.on{opacity:.95}
 #song button{position:absolute;right:14px;top:calc(12px + env(safe-area-inset-top));padding:8px 10px;border:0;background:none;color:#e9dcc3a8;font:400 19px "SongZi","Ma Shan Zheng","KaiTi",serif;text-shadow:0 0 4px #000,0 0 10px #000,0 1px 4px #000}
@@ -2852,7 +2852,9 @@ html.kc0 #app::before,#kai::before{content:"";position:absolute;left:50%;top:44%
 #kai .kb button{all:unset;box-sizing:border-box;cursor:pointer;min-width:56px;min-height:48px;padding:0 10px;display:grid;place-items:center;font:400 20px/1 var(--brush);letter-spacing:.08em;opacity:.66;transition:opacity 1.2s;text-shadow:0 0 6px #efe8d8,0 0 12px #efe8d8}
 #kai.jing .kb button{opacity:.2}#kai .kb button,#kai .kw{font-family:'KaiZi',var(--brush)}
 #kai .kb button:hover,#kai .kb button:active{opacity:1}#kai .kb button:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:6px}
-#kai .kb [data-acct]{margin-left:auto}#kai .kb button.x{opacity:0;pointer-events:none}
+#kai .kb [data-acct]{margin-left:auto}#kai .kt{left:auto;bottom:auto;top:max(6px,calc(env(safe-area-inset-top,0px) - 10px))}#kai .kt button{opacity:.82}#kai.jing .kt button{opacity:.5} /* 跳过在右上角，跟后面几场戏一个位置；手不动的时候也看得见 */
+#kai .kd{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 70px);margin:0;text-align:center;font:400 17px/1.5 var(--brush);letter-spacing:.06em;color:#f1e8d4b0;pointer-events:none}#kai .kd.x{display:none}
+#kai .kb button.x{opacity:0;pointer-events:none}
 #kai.n .kb{color:#f1e8d4}#kai.n .kb button{text-shadow:0 0 6px #0b0f10,0 0 12px #0b0f10}
 #kai .kw{position:absolute;right:calc(max(10px,env(safe-area-inset-right,0px)) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 22px);margin:0;font:400 19px/1 var(--brush);letter-spacing:.1em;color:#3a3026;opacity:.7;pointer-events:none}#kai .kw b{font-weight:400}#kai .kw[hidden]{display:none}#kai .kw.d{left:0;right:0;top:calc(44% + 62px);bottom:auto;text-align:center;color:#f0cf9f;opacity:.62}
 /* 门开着的那几秒只有院子；看清楚了，界面再淡淡地出来 */
