@@ -2845,8 +2845,13 @@ html.kc0 #app{background:#050507}html.kc0 #app>*{visibility:hidden}
 #dawnbg img{animation:dawnup 2.2s .15s cubic-bezier(.35,0,.2,1) both}#dawnbg.out img{animation:none}@keyframes dawnup{to{translate:0 var(--up,-18.5%)}} /* 说话的时候画往上抬一截，人和灯都露在纸外头 */
 @media(max-height:790px){#dawnbg{--up:-23.5%}}@media(prefers-reduced-motion:reduce){#dawnbg img{animation-duration:.01s}}
 .log h4 .lre{margin-left:12px;padding:2px 4px;border:0;background:none;color:#a92c1b;font:400 17px/1 var(--brush);cursor:pointer;text-decoration:none}.log h4 .lre:hover{opacity:.7}
-/* 旧画（js/jiuhua.js） */
-#jiuhua{position:absolute;inset:0;z-index:70;background:#0b0a0a;opacity:1;transition:opacity .5s;animation:jiuin .35s ease-out;touch-action:none}#jiuhua canvas{width:100%;height:100%;display:block}#jiuhua.out{opacity:0;pointer-events:none}@keyframes jiuin{from{opacity:0}}
+/* 新的一版到了（js/xin.js）：一片洇开的纸，墨字加朱印，没有框 */
+#xin{position:absolute;left:0;right:0;margin:0 auto;width:min(290px,78%);border:0;border-radius:0;top:calc(112px + env(safe-area-inset-top,0px));z-index:90;padding:34px 20px 36px;text-align:center;pointer-events:none;opacity:0;transform:translateY(-8px);transition:opacity .5s,transform .5s;background:radial-gradient(closest-side,rgba(248,241,226,.98),rgba(247,239,223,.95) 48%,rgba(246,238,221,.55) 74%,transparent)}#xin.on{opacity:1;transform:none}
+#xin p{margin:0;font:400 27px/1.3 var(--brush);color:#2a2119;letter-spacing:.08em}#xin i{display:flex;justify-content:center;align-items:center;gap:30px;margin-top:6px;font-style:normal;pointer-events:auto}#xin:not(.on) i{pointer-events:none}#xin .btn.ink.gold{font-size:30px;letter-spacing:.1em}#xin .btn.ink.ghost{font-size:21px}
+#xin.t{top:29%;width:min(330px,86%);padding:22px 10px;background:radial-gradient(closest-side,rgba(250,246,234,.86),rgba(250,246,234,.6) 50%,transparent)}#xin.t p{font-size:24px}
+.xver{margin:10px 0 0;text-align:center;font-size:13px;opacity:.7}
+#side{user-select:none;-webkit-user-select:none}
+#app.huan::after{content:"";position:absolute;inset:0;z-index:999;background:#0b0a0a;animation:xinhuan .4s ease-in both}@keyframes xinhuan{from{opacity:0}}
 #kai canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}#kai.go canvas{opacity:1}
 #kai.out{background:none}#kai.bye{opacity:0;pointer-events:none}
 /* 还没下完的时候：黑里一点火星，和片子开头那一点是同一点 */
