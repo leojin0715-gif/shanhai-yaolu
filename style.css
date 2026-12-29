@@ -2876,3 +2876,4 @@ html.kc0 #app::before,#kai::before{content:"";position:absolute;left:50%;top:44%
 @keyframes menzib{to{opacity:.92}}
 .sk-away small q{quotes:none;display:block;color:#7a2b18}
 #app.men #quest{opacity:0;pointer-events:none}
+#app.sy.zao{background:#e9e1ce}#app.sy.zao #view::before{background:linear-gradient(#f1e9d7 3%,#f1e9d7c8 24%,#f1e9d750 58%,#f1e9d700)}
